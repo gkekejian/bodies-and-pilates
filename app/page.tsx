@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CtaLink } from "@/components/ui/cta-link";
 import { MediaPhoto } from "@/components/ui/media";
 import { HeroVideo } from "@/components/ui/hero-video";
+import { PromoBanner } from "@/components/sections/promo-banner"; // Cyber Monday promo (remove after the sale)
 import { ClassCarousel } from "@/components/sections/class-carousel";
 import { CLASS_CARD_PHOTO } from "@/components/sections/class-media";
 import { InstagramIcon } from "@/components/layout/footer";
@@ -93,6 +94,9 @@ function BleedSplit({
 export default function HomePage() {
   return (
     <>
+      {/* Cyber Monday promo (remove after the sale): the announcement bar above the header. */}
+      <PromoBanner />
+
       {/* A1. Hero: the owners' studio footage, complete and uncut, as a muted
           loop under a flat dark scrim. The poster is the first paint. On portrait
           screens the hero is capped at min(80svh, 28rem) so the 16:9 cover crop

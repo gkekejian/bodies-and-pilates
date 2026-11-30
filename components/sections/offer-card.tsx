@@ -1,5 +1,6 @@
 import { CtaLink } from "@/components/ui/cta-link";
 import { offerHref, type Offer } from "@/lib/pricing";
+import { PROMOS } from "@/lib/promos"; // Cyber Monday promo (remove after the sale)
 import { cn } from "@/lib/utils";
 
 /**
@@ -51,6 +52,7 @@ export function OfferCard({
   const Heading = headingLevel;
   const monthly = offer.unit === "/month";
   const badge = old ? undefined : offer.badge;
+  const promo = PROMOS[offer.id]; // Cyber Monday promo (remove after the sale)
   return (
     <article
       className={cn(
@@ -61,9 +63,16 @@ export function OfferCard({
       )}
     >
       {/* The badge is set bold at 19px: large text, where white on the strip passes 3:1. */}
-      <div aria-hidden={badge ? undefined : true} className="flex min-h-[24px] items-center justify-center bg-theme-brown">
-        {badge && <span className="py-1 font-accent text-[19px] font-bold leading-tight text-white">{badge}</span>}
-      </div>
+      {promo?.badge ? (
+        // Cyber Monday promo (remove after the sale): cream on the dark brown strip.
+        <div className="flex min-h-[24px] items-center justify-center bg-theme-dark px-2">
+          <span className="py-1 font-sans text-[12px] font-bold leading-tight tracking-[0.06em] text-theme-cream">{promo.badge}</span>
+        </div>
+      ) : (
+        <div aria-hidden={badge ? undefined : true} className="flex min-h-[24px] items-center justify-center bg-theme-brown">
+          {badge && <span className="py-1 font-accent text-[19px] font-bold leading-tight text-white">{badge}</span>}
+        </div>
+      )}
       <div className="flex flex-1 flex-col items-center px-3 pb-6 pt-5">
         {old?.name === null ? (
           <Heading className="sr-only">{offer.name}</Heading>
@@ -104,6 +113,8 @@ export function OfferCard({
             {offer.intro && <p className="mt-2 font-poppins text-sm">First-timers only</p>}
           </>
         )}
+        {/* Cyber Monday promo (remove after the sale) */}
+        {promo && <p className="mt-3 font-sans text-[13px] font-semibold leading-snug text-theme-dark">{promo.line}</p>}
         {showDetail && <p className="mt-4 font-sans text-sm leading-relaxed text-theme-ink/80">{offer.detail}</p>}
       </div>
       <CtaLink
