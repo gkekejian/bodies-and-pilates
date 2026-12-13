@@ -6,6 +6,7 @@ import { OfferCard } from "@/components/sections/offer-card";
 import { CLASS_CARD_PHOTO } from "@/components/sections/class-media";
 import { FinalCta } from "@/components/sections/final-cta";
 import { ClassNext } from "@/components/sections/class-next";
+import { ClassAnswers } from "@/components/sections/class-answers";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { CLASSES, type ClassSlug } from "@/lib/classes";
@@ -173,6 +174,8 @@ export default async function ClassDetailPage(props: { params: Promise<{ slug: s
           </div>
         </section>
       )}
+
+      <ClassAnswers slug={c.slug} />
 
       <ClassNext slug={c.slug} />
 
