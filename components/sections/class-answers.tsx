@@ -16,7 +16,7 @@ const link = "font-medium text-brown-700 underline underline-offset-4 hover:text
 
 /** Owners' canonical parking sentence, verbatim (2026-11-13). Never paraphrase. */
 const PARKING =
-  "A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.";
+  "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.";
 
 const cost = (name: string) => ({
   q: `How much is a ${name} class?`,

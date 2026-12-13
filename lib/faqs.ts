@@ -38,7 +38,7 @@ export const FAQS: Faq[] = [
     id: "parking",
     question: "Where can I park?",
     answer:
-      "A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
+      "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
   },
   {
     id: "cancellation",
@@ -180,7 +180,7 @@ export const FAQS: Faq[] = [
     id: "nearby",
     question: "Is the studio near Toluca Lake, Studio City, or Burbank?",
     answer:
-      "Yes. We are on Vineland Ave in North Hollywood, close to Toluca Lake, Valley Village, Studio City, and Burbank. A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
+      "Yes. We are on Vineland Ave in North Hollywood, close to Toluca Lake, Valley Village, Studio City, and Burbank. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
   },
 ];
 
