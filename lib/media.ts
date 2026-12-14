@@ -121,10 +121,16 @@ export const MEDIA = {
   nairaSecondary: photo("instructor-portrait-standing-on-chair.jpg", "Naira Sarkian, founder and owner of Bodies and Pilates in North Hollywood"),
   nairaThird: photo("naira-sarkian-standing-chair-back.jpg", "Naira Sarkian, founder and owner of Bodies and Pilates in North Hollywood"),
 
-  // Instructors, owner-confirmed
-  sitaHeadshot: photo("instructor-headshot-black-tee.jpg", "Sita Acevedo, instructor at Bodies and Pilates in North Hollywood"),
-  theresiaHeadshot: photo("instructor-headshot-black-cami.jpg", "Theresia Bunch, instructor at Bodies and Pilates in North Hollywood"),
-  hannahHeadshot: photo("instructor-headshot-one-shoulder-top.jpg", "Hannah Pink, instructor at Bodies and Pilates in North Hollywood"),
+  // Team card portraits, cropped from the owner's Canva "Meet the Team" design
+  // (December 14, 2026), the sanctioned headshot set. Naira's card uses hers
+  // too, so the seven cards match; her photos above stay on the founder block.
+  nairaPortrait: photo("naira-sarkian-instructor-portrait.jpg", "Naira Sarkian, founder and owner of Bodies and Pilates in North Hollywood"),
+  marlynPortrait: photo("marlyn-ortiz-instructor-portrait.jpg", "Marlyn Ortiz, instructor at Bodies and Pilates in North Hollywood"),
+  hannahPortrait: photo("hannah-pink-instructor-portrait.jpg", "Hannah Pink, instructor at Bodies and Pilates in North Hollywood"),
+  enrikaPortrait: photo("enrika-navikaite-instructor-portrait.jpg", "Enrika Navikaite, instructor at Bodies and Pilates in North Hollywood"),
+  altaraPortrait: photo("altara-michelle-instructor-portrait.jpg", "Altara Michelle, instructor at Bodies and Pilates in North Hollywood"),
+  mckinseyPortrait: photo("mckinsey-shea-instructor-portrait.jpg", "Mckinsey Shea, instructor at Bodies and Pilates in North Hollywood"),
+  bellaPortrait: photo("bella-massey-instructor-portrait.jpg", "Bella Massey, instructor at Bodies and Pilates in North Hollywood"),
 } as const;
 
 /**

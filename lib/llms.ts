@@ -80,8 +80,8 @@ export function llmsFullTxt() {
   const posts = getPublishedPosts()
   const team = TEAM.map(
     (t) =>
-      `- ${t.name}${t.role ? `, ${t.role}` : ', instructor'}. Teaches: ${t.teaches.join(', ')}.${(SHOW_BIOS ? bioEntries(t.bio) : [])
-        .map((b) => ` ${b.label}: ${b.value}.`)
+      `- ${t.name}${t.role ? `, ${t.role}` : ', instructor'}.${t.teaches.length ? ` Teaches: ${t.teaches.join(', ')}.` : ''}${(SHOW_BIOS ? bioEntries(t.bio) : [])
+        .map((b) => ` ${b.label}: ${b.value}${/[.!?\u201d]$/.test(b.value) ? '' : '.'}`)
         .join('')}`
   ).join('\n')
 
