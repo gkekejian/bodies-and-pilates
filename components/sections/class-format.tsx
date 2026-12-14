@@ -33,7 +33,9 @@ export function ClassFormatBlock({
 }) {
   const Heading = headingLevel;
   const cta = classCta(format);
-  const expectHeading = `What to expect in ${format.duration}`;
+  // Group classes show the owner's Focus words; Private keeps its "what to expect" list.
+  const listHeading = format.focus ? "Focus" : `What to expect in ${format.duration}`;
+  const listItems = format.focus ?? format.expect;
   const withMedia = hasClassMedia(format.slug);
 
   return (
@@ -49,28 +51,34 @@ export function ClassFormatBlock({
 
         <dl className="mt-8 grid gap-8 sm:grid-cols-2">
           <div>
-            <dt className="smallcaps text-[15px] text-brown-700">Who it is for</dt>
-            <dd className="mt-3 font-sans text-sm leading-relaxed text-charcoal-800/85">{format.forWho}</dd>
-            <dt className="mt-6 smallcaps text-[15px] text-brown-700">
+            {format.forWho && (
+              <>
+                <dt className="mb-3 smallcaps text-[15px] text-brown-700">Who it is for</dt>
+                <dd className="mb-6 font-sans text-sm leading-relaxed text-charcoal-800/85">{format.forWho}</dd>
+              </>
+            )}
+            <dt className="smallcaps text-[15px] text-brown-700">
               Difficulty
             </dt>
             <dd className="mt-3 font-sans text-sm leading-relaxed text-charcoal-800/85">{format.level}</dd>
           </div>
-          <div>
-            <dt className="smallcaps text-[15px] text-brown-700">
-              {expectHeading}
-            </dt>
-            <dd className="mt-3">
-              <ul className="space-y-2.5 font-sans text-sm leading-relaxed text-charcoal-800/85">
-                {format.expect.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brown-500" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
+          {listItems && (
+            <div>
+              <dt className="smallcaps text-[15px] text-brown-700">
+                {listHeading}
+              </dt>
+              <dd className="mt-3">
+                <ul className="space-y-2.5 font-sans text-sm leading-relaxed text-charcoal-800/85">
+                  {listItems.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brown-500" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
         </dl>
 
         <div className="mt-9 flex flex-wrap items-center gap-6">

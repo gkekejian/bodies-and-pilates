@@ -7,7 +7,7 @@ import { classCta } from "@/components/sections/class-format";
 import { FinalCta } from "@/components/sections/final-cta";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { ABS_AND_ASSETS, CLASSES, GROUP_CLASSES, GROUP_CLASS_NAMES } from "@/lib/classes";
+import { CLASSES, GROUP_CLASSES, GROUP_CLASS_NAMES } from "@/lib/classes";
 import { MEDIA, type Media } from "@/lib/media";
 import { CLASSPASS_RATING_LINE, CLASSPASS_URL, FIRST_CLASS_CTA, introBookingHref } from "@/lib/site";
 import { priceOf } from "@/lib/pricing";
@@ -117,8 +117,8 @@ export default function ClassesPage() {
         intro={
           <p>
             Every group class we teach is 50 minutes on a professional Merrithew reformer, with no more than 7 people
-            in the room. An experienced instructor watches your form from start to finish. Pick a class by how you
-            want to feel, or start with Beginner if the reformer is new to you.
+            in the room. An experienced instructor watches your form from start to finish. New to Pilates? We
+            recommend starting with the Pilates Classics class.
           </p>
         }
       >
@@ -137,21 +137,12 @@ export default function ClassesPage() {
               {c.name}
             </a>
           ))}
-          <a
-            href={`#${ABS_AND_ASSETS.slug}`}
-            className="smallcaps inline-block py-1 text-[15px] text-brown-700 underline-offset-4 hover:underline"
-          >
-            {ABS_AND_ASSETS.name}
-          </a>
         </nav>
       </PageHero>
 
       <ClassCards
         headingId="the-classes"
-        items={[
-          ...GROUP_CLASSES.map((c) => ({ key: c.slug, name: c.name, href: `#${c.slug}` })),
-          { key: ABS_AND_ASSETS.slug, name: ABS_AND_ASSETS.name, href: `#${ABS_AND_ASSETS.slug}` },
-        ]}
+        items={GROUP_CLASSES.map((c) => ({ key: c.slug, name: c.name, href: `#${c.slug}` }))}
       />
 
       {/* What is reformer Pilates? */}
@@ -210,6 +201,7 @@ export default function ClassesPage() {
             id={c.slug}
             name={c.name}
             media={CLASS_MEDIA[c.slug]?.[0] ?? null}
+            fit={c.slug === "fusion-sculpt" ? "contain" : undefined}
             overview={c.blurb}
             details={[
               { term: "Difficulty", detail: c.level },
@@ -217,8 +209,9 @@ export default function ClassesPage() {
               ...(c.slug === "private"
                 ? [{ term: "Price", detail: `${priceOf("private")} for 55 minutes. Duets ${priceOf("duet")} per person.` }]
                 : []),
-              { term: "Who it is for", detail: c.forWho },
-              { term: `What to expect in ${c.duration}`, detail: c.expect },
+              ...(c.forWho ? [{ term: "Who it is for", detail: c.forWho }] : []),
+              ...(c.focus ? [{ term: "Focus", detail: c.focus }] : []),
+              ...(c.expect ? [{ term: `What to expect in ${c.duration}`, detail: c.expect }] : []),
             ]}
             tone={i % 2 === 0 ? "bg-cream-100" : "bg-cream-50"}
           >
@@ -234,19 +227,6 @@ export default function ClassesPage() {
           </ClassBlock>
         );
       })}
-
-      <ClassBlock
-        id={ABS_AND_ASSETS.slug}
-        name={ABS_AND_ASSETS.name}
-        media={CLASS_MEDIA[ABS_AND_ASSETS.slug]?.[0] ?? null}
-        fit="contain"
-        overview={`${ABS_AND_ASSETS.name} is a 50-minute reformer class on our weekly schedule.`}
-        details={[{ term: "Length", detail: ABS_AND_ASSETS.duration }]}
-        tone={CLASSES.length % 2 === 0 ? "bg-cream-100" : "bg-cream-50"}
-      >
-        {/* TODO(owner): add a 1 to 2 sentence description, level, and who it is for. */}
-        <CtaLink href="/schedule">{`See ${ABS_AND_ASSETS.name} class times`}</CtaLink>
-      </ClassBlock>
 
       <FinalCta />
     </>

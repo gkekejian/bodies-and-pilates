@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/sections/section-heading";
-import type { ClassSlug } from "@/lib/classes";
+import { classBySlug, type ClassSlug } from "@/lib/classes";
 import { priceOf } from "@/lib/pricing";
 import { ADDRESS } from "@/lib/site";
 
@@ -14,9 +14,9 @@ const link = "font-medium text-brown-700 underline underline-offset-4 hover:text
  * one sibling class, and to the matching FAQ anchor.
  */
 
-/** Owners' canonical parking sentence, verbatim (2026-11-13). Never paraphrase. */
+/** Owners' canonical parking sentence (2026-11-13; street list updated 2026-12-14). Never paraphrase. */
 const PARKING =
-  "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.";
+  "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.";
 
 const cost = (name: string) => ({
   q: `How much is a ${name} class?`,
@@ -48,101 +48,70 @@ interface Answers {
   answers: { q: string; a: React.ReactNode }[];
 }
 
+const wear = {
+  q: "What should I wear and bring?",
+  a: (
+    <>
+      Bring grip socks: they are mandatory in every class, and the studio sells them if you forget yours. For
+      clothing, see{" "}
+      <Link href="/faq#wear" className={link}>
+        what to wear to reformer Pilates
+      </Link>{" "}
+      in our FAQ.
+    </>
+  ),
+};
+
+const groupOrPrivate = {
+  q: "Should I take a group class or a private session?",
+  a: (
+    <>
+      Group classes are 50 minutes with never more than 7 people, and privates and duets are 55 minutes with your
+      instructor. For a session planned entirely around you, book{" "}
+      <Link href="/classes/private" className={link}>
+        a private reformer Pilates session
+      </Link>
+      .
+    </>
+  ),
+};
+
+const classics = classBySlug("pilates-classics");
+
+/** The owner's guidance for first-timers (Classes & Experiences copy, December 2026). */
+const newToPilates = {
+  q: "I am new to Pilates. Where should I start?",
+  a: (
+    <>
+      New to Pilates? We recommend starting with{" "}
+      <Link href={`/classes/${classics.slug}`} className={link}>
+        the {classics.name} class
+      </Link>
+      , which is open to all levels. Tell your instructor it is your first time.
+    </>
+  ),
+};
+
+const groupAnswers = (slug: ClassSlug, title?: string): Answers => {
+  const { name } = classBySlug(slug);
+  return {
+    title: title ?? `Before you book ${name}`,
+    answers: [
+      cost(name),
+      ...(slug === "pilates-classics" ? [] : [newToPilates]),
+      wear,
+      parking,
+      ...(slug === "pilates-classics" ? [groupOrPrivate] : []),
+    ],
+  };
+};
+
 const ANSWERS: Record<ClassSlug, Answers> = {
-  beginner: {
-    title: "Before your first Beginner class",
-    answers: [
-      cost("Beginner"),
-      {
-        q: "What should I wear and bring?",
-        a: (
-          <>
-            Bring grip socks: they are mandatory in every class, and the studio sells them if you forget yours. For
-            clothing, see{" "}
-            <Link href="/faq#wear" className={link}>
-              what to wear to reformer Pilates
-            </Link>{" "}
-            in our FAQ.
-          </>
-        ),
-      },
-      parking,
-      {
-        q: "Should I take a group class or a private session?",
-        a: (
-          <>
-            Group classes are 50 minutes with never more than 7 people, and privates and duets are 55 minutes with your
-            instructor. If you want one-on-one coaching on the basics, book{" "}
-            <Link href="/classes/private" className={link}>
-              a private reformer Pilates session
-            </Link>
-            .
-          </>
-        ),
-      },
-    ],
-  },
-  fullbody: {
-    title: "Before you book Full Body",
-    answers: [
-      {
-        q: "Is Full Body a mat Pilates class?",
-        a: (
-          <>
-            No. Full Body is taught on Merrithew V2 Max reformers, with props when you want more challenge. Our FAQ
-            explains{" "}
-            <Link href="/faq#mat" className={link}>
-              how reformer and mat Pilates differ
-            </Link>
-            . New to the reformer? Start with{" "}
-            <Link href="/classes/beginner" className={link}>
-              a Beginner reformer class
-            </Link>
-            .
-          </>
-        ),
-      },
-      cost("Full Body"),
-      {
-        q: "What should I wear and bring?",
-        a: "Bring grip socks: they are mandatory in every class. If you forget yours, they are sold at the studio.",
-      },
-      parking,
-    ],
-  },
-  flexibility: {
-    title: "Before you book Flexibility",
-    answers: [
-      cost("Flexibility"),
-      {
-        q: "What should I wear and bring?",
-        a: (
-          <>
-            Bring grip socks: they are mandatory in every class, and the studio sells them if you forget yours. For
-            clothing, see{" "}
-            <Link href="/faq#wear" className={link}>
-              what to wear to reformer Pilates
-            </Link>{" "}
-            in our FAQ.
-          </>
-        ),
-      },
-      parking,
-      {
-        q: "Should I take a group class or a private session?",
-        a: (
-          <>
-            Group classes are 50 minutes with never more than 7 people, and privates and duets are 55 minutes with your
-            instructor. For a session planned entirely around you, book{" "}
-            <Link href="/classes/private" className={link}>
-              a private reformer Pilates session
-            </Link>
-            .
-          </>
-        ),
-      },
-    ],
-  },
+  "bp-signature-flow": groupAnswers("bp-signature-flow"),
+  "athletic-sculpt": groupAnswers("athletic-sculpt"),
+  "fusion-sculpt": groupAnswers("fusion-sculpt", "Before you book Fusion Sculpt"),
+  "pilates-classics": groupAnswers("pilates-classics", "Before your first Pilates Classics class"),
+  "stretch-and-restore": groupAnswers("stretch-and-restore"),
   private: {
     title: "Before your private session",
     answers: [
@@ -151,9 +120,9 @@ const ANSWERS: Record<ClassSlug, Answers> = {
         a: (
           <>
             Book a private if you want all 55 minutes with your instructor; group classes are 50 minutes with never more
-            than 7 people. Duets are also 55 minutes, for you and a friend or partner. If the reformer is new to you,{" "}
-            <Link href="/classes/beginner" className={link}>
-              the Beginner group class
+            than 7 people. Duets are also 55 minutes, for you and a friend or partner. If you are new to Pilates,{" "}
+            <Link href={`/classes/${classics.slug}`} className={link}>
+              the {classics.name} group class
             </Link>{" "}
             is the other way to start. More in{" "}
             <Link href="/faq#private" className={link}>

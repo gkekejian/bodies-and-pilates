@@ -109,7 +109,7 @@ export default function ContactPage() {
               </h2>
               <p className="mt-3 font-sans text-sm leading-relaxed text-charcoal-800/80">
                 A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on
-                the street: metered street parking is available on Weddington St and Vineland Ave. Arrive at least 10 minutes
+                the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St. Arrive at least 10 minutes
                 early for your first class.
               </p>
             </section>

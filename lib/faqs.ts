@@ -21,7 +21,7 @@ export const FAQS: Faq[] = [
   // Fact-sheet overrides: no-show $15 with no credit kept (the old page printed a dead fee and said a no-show keeps the
   // credit), parking (owners' canonical sentence, 2026-11-13), arrive at least 10 minutes early (PR #9), no $25 member add-on (not on the locked
   // menu). The late-arrival and age entries are the old site's, owner-confirmed as current policy. The pregnancy answer is
-  // the owners' own policy (October 2026), published as written.
+  // the decided prenatal and postnatal policy (December 2026). Parking street list updated 2026-12-14.
   {
     id: "signed-up",
     question: "I just signed up, what do I need for my first class?",
@@ -38,7 +38,7 @@ export const FAQS: Faq[] = [
     id: "parking",
     question: "Where can I park?",
     answer:
-      "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
+      "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.",
   },
   {
     id: "cancellation",
@@ -56,7 +56,7 @@ export const FAQS: Faq[] = [
     id: "pregnant",
     question: "Can I take a class while pregnant?",
     answer:
-      "Congratulations on your pregnancy. Pilates can be great for pregnant clients, but please check with your doctor prior to joining. We recommend a Beginner class for pregnant clients, and from the third trimester on, private sessions only, based on instructor discretion.",
+      "Congratulations! Prenatal and postnatal clients are welcome, and our classes are open to any experience level. Please check with your physician before joining. From the third trimester on, we recommend private sessions and our gentlest group classes.",
   },
   {
     id: "age",
@@ -93,7 +93,7 @@ export const FAQS: Faq[] = [
     id: "experience",
     question: "Do I need experience to take a class?",
     answer:
-      "No. Beginner classes are built for first-timers, and your instructor coaches your form throughout. Most new clients start with the $25 first class.",
+      "Not at all. Pilates Classics is open to all levels and great for first-timers or anyone brushing up on the fundamentals, and your instructor coaches your form throughout. Most new clients start with the $25 first class.",
   },
   {
     id: "how-often",
@@ -129,7 +129,7 @@ export const FAQS: Faq[] = [
     id: "mat",
     question: "Do you offer mat Pilates?",
     answer:
-      "Every group class at Bodies and Pilates is taught on the reformer. Mat Pilates uses your body weight on the floor; the reformer adds springs, so each exercise can be made more supportive or more challenging. New to the reformer? Start with a Beginner class or the $25 first class.",
+      "Every group class at Bodies and Pilates is taught on the reformer, and Fusion Sculpt adds the stability chair. Mat Pilates uses your body weight on the floor; the reformer adds springs, so each exercise can be made more supportive or more challenging. New to the reformer? Start with Pilates Classics or the $25 first class, and tell your instructor it is your first time.",
   },
   {
     id: "private",
@@ -174,13 +174,13 @@ export const FAQS: Faq[] = [
     id: "classes",
     question: "What classes do you offer?",
     answer:
-      `Four 50-minute group classes, all on the reformer: ${listWithAnd(GROUP_CLASS_NAMES)}. Plus private sessions ($100 for 55 minutes) and duets ($70 per person).`,
+      `Five 50-minute group classes: ${listWithAnd(GROUP_CLASS_NAMES)}. Plus private sessions ($100 for 55 minutes) and duets ($70 per person).`,
   },
   {
     id: "nearby",
     question: "Is the studio near Toluca Lake, Studio City, or Burbank?",
     answer:
-      "Yes. We are on Vineland Ave in North Hollywood, close to Toluca Lake, Valley Village, Studio City, and Burbank. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
+      "Yes. We are on Vineland Ave in North Hollywood, close to Toluca Lake, Valley Village, Studio City, and Burbank. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.",
   },
 ];
 

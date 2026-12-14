@@ -32,8 +32,10 @@ export const SHOW_BIOS = false;
 /** A group class name, from lib/classes.ts (so a rename there reaches this list). */
 export type ClassType = string;
 
-const fullBody = classBySlug("fullbody").name;
-const flexibility = classBySlug("flexibility").name;
+// Carried from the old class names (Full Body, Flexibility) to their December
+// 2026 counterparts. TODO(owner): confirm who teaches which of the five classes.
+const fullBody = classBySlug("bp-signature-flow").name;
+const flexibility = classBySlug("stretch-and-restore").name;
 
 export interface InstructorBio {
   specialty: string | null;

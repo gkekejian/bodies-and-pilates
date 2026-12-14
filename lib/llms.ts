@@ -34,10 +34,11 @@ const summary = `${SITE_NAME} is an independent boutique reformer Pilates studio
 
 const facts = [
   `- Address: ${ADDRESS.oneLine}`,
+  `- Opened: 2024. Independent and woman-owned.`,
   `- Phone: ${PHONE.display} (call or text)`,
   `- Email: ${EMAIL}`,
   `- Hours: ${HOURS.map((h) => `${h.short} ${h.label}`).join('; ')}`,
-  `- Parking: A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.`,
+  `- Parking: A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.`,
   `- Grip socks: ${GRIP_SOCKS_LINE}`,
   `- Cancellation: ${POLICY.cancellation}`,
   `- Memberships: ${POLICY.membership}`,
@@ -114,8 +115,7 @@ ${PRIVATE.map(offerLine).join('\n')}
 ## Classes
 ${CLASSES.map(
   (c) => `### ${c.name} (${c.level}, ${c.duration})
-${c.description}
-Who it is for: ${c.forWho}
+${c.description}${c.focus ? `\nFocus: ${c.focus.join(', ')}` : ''}${c.forWho ? `\nWho it is for: ${c.forWho}` : ''}
 More: ${url(`/classes/${c.slug}`)}`
 ).join('\n\n')}
 

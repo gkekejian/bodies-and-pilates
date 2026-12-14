@@ -50,6 +50,8 @@ export const exerciseGymSchema = {
   description:
     "Independent boutique reformer Pilates studio in North Hollywood. Small-group reformer classes with coaching on form, plus private sessions. First class $25.",
   founder: { "@type": "Person", name: BLOG_AUTHOR.name, jobTitle: "Founder and Owner" },
+  // Owner's copy (Our Roots, December 2026): "We opened our doors in 2024."
+  foundingDate: "2024",
   hasMap: MAPS_URL,
   priceRange: "$$",
   currenciesAccepted: "USD",

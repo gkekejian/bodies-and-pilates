@@ -3,18 +3,20 @@ import { MEDIA, present, type Media, type PhotoMedia } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 /**
- * Owner photo mapping (October 12, 2026), translated to the studio's actual
- * class names: "Reformer Foundations" is Beginner, "Signature Flow" is Full
- * Body, "Stretch and Restore" is Flexibility. "Athletic Reformer" has no
- * matching class, so its shots illustrate "What is reformer Pilates?".
+ * Owner photo mapping (October 12, 2026), carried to the December 2026 class
+ * names: "Reformer Foundations" shots go to Pilates Classics, "Signature Flow"
+ * to BP Signature Flow, "Stretch and Restore" to Stretch & Restore. The
+ * owners' stability chair clip (October 29, 2026) goes to Fusion Sculpt
+ * (Reformer + Chair). Athletic Sculpt borrows the "Athletic Reformer" lunge
+ * clip, which also illustrates "What is reformer Pilates?".
  */
 export const CLASS_MEDIA: Record<string, (Media | null)[]> = {
-  beginner: [MEDIA.legsInStraps, MEDIA.springsCloseUp],
-  fullbody: [MEDIA.classPlankRow],
-  flexibility: [MEDIA.mermaidStretch, MEDIA.partnerSideStretch],
+  "pilates-classics": [MEDIA.legsInStraps, MEDIA.springsCloseUp],
+  "bp-signature-flow": [MEDIA.classPlankRow],
+  "stretch-and-restore": [MEDIA.mermaidStretch, MEDIA.partnerSideStretch],
+  "fusion-sculpt": [MEDIA.chairStandingWork],
+  "athletic-sculpt": [MEDIA.classLungeInSync],
   private: [MEDIA.duetOnChair],
-  // The owners' stability chair clip replaced the reformer box clip (October 29, 2026).
-  "abs-and-assets": [MEDIA.chairStandingWork],
   "what-is-reformer": [MEDIA.standingSplit, MEDIA.classLungeInSync],
 };
 
@@ -48,10 +50,11 @@ export function ClassMedia({ mediaKey, className }: { mediaKey: string; classNam
 
 /** One studio photo per class for the old site's tall "The Classes" cards. */
 export const CLASS_CARD_PHOTO: Record<string, PhotoMedia | null> = {
-  beginner: MEDIA.classPlankWide,
-  fullbody: MEDIA.classKneelingLegPress,
-  flexibility: MEDIA.mermaidStretch,
-  "abs-and-assets": MEDIA.supineBridge,
+  "pilates-classics": MEDIA.classPlankWide,
+  "bp-signature-flow": MEDIA.classKneelingLegPress,
+  "stretch-and-restore": MEDIA.mermaidStretch,
+  "fusion-sculpt": MEDIA.studioLogoWallChair,
+  "athletic-sculpt": MEDIA.supineBridge,
   private: MEDIA.duetOnChair,
 };
 
@@ -83,8 +86,17 @@ export function ClassCards({
         </Heading>
         {/* 24px keeps white on the theme brown at the 3:1 large-text minimum. */}
         <p className="mx-auto mt-3 max-w-3xl font-serif text-2xl font-light leading-snug text-white">{intro}</p>
-        {/* Three cards: the old row, 285px cards 5px apart (865px). */}
-        <ul className={cn("mt-8 grid gap-[5px]", items.length === 3 ? "mx-auto max-w-[865px] sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4")}>
+        {/* Three cards: the old row, 285px cards 5px apart (865px). Five: one row on large screens. */}
+        <ul
+          className={cn(
+            "mt-8 grid gap-[5px]",
+            items.length === 3
+              ? "mx-auto max-w-[865px] sm:grid-cols-3"
+              : items.length === 5
+                ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+                : "grid-cols-2 lg:grid-cols-4",
+          )}
+        >
           {items.map((c) => {
             const photo = c.photo !== undefined ? c.photo : CLASS_CARD_PHOTO[c.key];
             return (
@@ -103,7 +115,12 @@ export function ClassCards({
                   )}
                   {/* The old cards carry a soft warm wash. */}
                   <span aria-hidden="true" className="absolute inset-0 bg-theme-tan/30" />
-                  <span className="banner-text absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-white sm:text-[2.75rem] sm:leading-none">
+                  <span
+                    className={cn(
+                      "banner-text absolute inset-x-0 top-1/2 -translate-y-1/2 px-3 font-serif text-3xl font-semibold tracking-[-0.01em] text-white sm:leading-none",
+                      items.length === 5 ? "sm:text-[2.25rem]" : "sm:text-[2.75rem]",
+                    )}
+                  >
                     {c.name}
                   </span>
                 </a>

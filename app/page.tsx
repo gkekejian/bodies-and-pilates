@@ -187,7 +187,8 @@ export default function HomePage() {
             </div>
           </article>
 
-          {/* Studio Rental is the owners' draft awaiting sign-off: shortened only, no new claims. */}
+          {/* Studio Rentals: the owner's Home copy (Website Copy, December 2026) plus the
+              decided rentals line (2026-12-14). Terms are quoted per request. */}
           <article aria-labelledby="studio-rental-heading" className="flex flex-col">
             <MediaPhoto
               media={MEDIA.studioEmptyRoom}
@@ -196,10 +197,14 @@ export default function HomePage() {
               sizes="(max-width: 768px) 100vw, 400px"
             />
             <h2 id="studio-rental-heading" className={`${h3} mt-8`}>
-              Studio Rental
+              Studio Rentals
             </h2>
             <p className={`${body} mt-4`}>
-              Our space, your occasion. Tell us what you are planning and we will help you shape it.
+              Celebrate your next birthday, bachelorette, or special event with us. The guest list, playlist, and
+              intensity level are all up to you.
+            </p>
+            <p className={`${body} mt-3`}>
+              Rentals start at $250 and include an instructor; terms are quoted per request.
             </p>
             <p className={`${body} mt-3`}>
               Or call{" "}
@@ -216,7 +221,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* A4. The Classes: all six in one sideways row. */}
+      {/* A4. The Classes: all seven in one sideways row. */}
       <section aria-labelledby="the-classes-heading" className="overflow-hidden bg-theme-cream text-theme-dark">
         <div className={`${wrap} py-24 sm:py-32 lg:py-40`}>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -224,7 +229,7 @@ export default function HomePage() {
               The Classes
             </h2>
             <p className={`${body} lg:col-span-5 lg:col-start-8`}>
-              Six ways in. Group classes are 50 minutes and capped at seven people. Privates and duets are 55 minutes, built around you.
+              Seven ways in. Group classes are 50 minutes and capped at seven people. Privates and duets are 55 minutes, built around you.
             </p>
           </div>
           <div className="mt-12">
