@@ -88,7 +88,7 @@ export const CLASSES: ClassFormat[] = [
   }),
   groupClass({
     slug: "fusion-sculpt",
-    name: "Fusion Sculpt (Reformer + Chair)",
+    name: "Fusion Sculpt [Reformer + Chair]",
     pageTitle: "Fusion Sculpt: Reformer and Chair Pilates in North Hollywood",
     seoTitle: "Fusion Sculpt Pilates, North Hollywood | Bodies and Pilates",
     metaDescription:
