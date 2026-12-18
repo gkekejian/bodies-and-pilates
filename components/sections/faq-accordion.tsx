@@ -1,17 +1,32 @@
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { Faq } from "@/lib/faqs";
 import { FaqHashOpener } from "@/components/sections/faq-hash-opener";
 
-/** Renders `**text**` in an answer as bold, as the old FAQ page set it. */
-function Answer({ text }: { text: string }) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-bold">{part}</strong> : part));
+/** Inline markup in an answer: `**bold**`, `*italic*`, and `[text](/path)` links. */
+function Inline({ text }: { text: string }) {
+  return text.split(/(\*\*.+?\*\*|\*.+?\*|\[.+?\]\(.+?\))/g).map((part, i) => {
+    const bold = /^\*\*(.+)\*\*$/.exec(part);
+    if (bold) return <strong key={i} className="font-bold">{bold[1]}</strong>;
+    const italic = /^\*(.+)\*$/.exec(part);
+    if (italic) return <em key={i}>{italic[1]}</em>;
+    const link = /^\[(.+)\]\((.+)\)$/.exec(part);
+    if (link)
+      return (
+        <Link key={i} href={link[2]} className="underline underline-offset-4 hover:text-theme-cream">
+          {link[1]}
+        </Link>
+      );
+    return part;
+  });
 }
 
 /**
  * The old FAQs page's dark accordion: theme dark brown, cream type, a rule
  * between questions, a chevron on each, one open at a time. Built on
  * <details name>, so every answer stays in the HTML (matching the FAQPage
- * schema) and it works without JavaScript.
+ * schema) and it works without JavaScript. A blank line in an answer starts
+ * a new paragraph.
  */
 export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
   return (
@@ -22,7 +37,13 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
             {faq.question}
             <ChevronDown aria-hidden="true" className="size-6 shrink-0 text-theme-sand transition-transform duration-200 group-open:rotate-180" />
           </summary>
-          <p className="max-w-[640px] pb-7 font-accent text-lg leading-[1.6] text-theme-cream/90">{faq.answer && <Answer text={faq.answer} />}</p>
+          <div className="max-w-[640px] space-y-4 pb-7 font-accent text-lg leading-[1.6] text-theme-cream/90">
+            {faq.answer?.split("\n\n").map((para, i) => (
+              <p key={i}>
+                <Inline text={para} />
+              </p>
+            ))}
+          </div>
         </details>
       ))}
       <FaqHashOpener />

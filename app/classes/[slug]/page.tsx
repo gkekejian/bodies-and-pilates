@@ -6,6 +6,7 @@ import { OfferCard } from "@/components/sections/offer-card";
 import { CLASS_CARD_PHOTO } from "@/components/sections/class-media";
 import { FinalCta } from "@/components/sections/final-cta";
 import { ClassNext } from "@/components/sections/class-next";
+import { ClassAnswers } from "@/components/sections/class-answers";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { CLASSES, type ClassSlug } from "@/lib/classes";
@@ -14,12 +15,15 @@ import { CLASSPASS_RATING_LINE, CLASSPASS_URL, SITE_URL } from "@/lib/site";
 
 /**
  * One matched ClassPass review per group class (copy audit, 2026-10-14).
- * Excerpts are verbatim sentences from the reviews in lib/testimonials.ts.
+ * Excerpts are verbatim sentences from the reviews in lib/testimonials.ts,
+ * carried from the old Beginner, Full Body, and Flexibility pages to their
+ * December 2026 counterparts. The other classes show none until a matching
+ * review exists.
  */
 const CLASS_REVIEW: Partial<Record<ClassSlug, { quote: string; attribution: string }>> = {
-  beginner: { quote: "The instructor was so kind and came around helping to fix form.", attribution: "Sasha, via ClassPass" },
-  fullbody: { quote: "This class is very challenging but the teacher is great.", attribution: "Lori, via ClassPass" },
-  flexibility: {
+  "pilates-classics": { quote: "The instructor was so kind and came around helping to fix form.", attribution: "Sasha, via ClassPass" },
+  "bp-signature-flow": { quote: "This class is very challenging but the teacher is great.", attribution: "Lori, via ClassPass" },
+  "stretch-and-restore": {
     quote: "I have never felt more worked in a flexibility class, and I loved it.",
     attribution: "Penny, via ClassPass",
   },
@@ -173,6 +177,8 @@ export default async function ClassDetailPage(props: { params: Promise<{ slug: s
           </div>
         </section>
       )}
+
+      <ClassAnswers slug={c.slug} />
 
       <ClassNext slug={c.slug} />
 

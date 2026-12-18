@@ -37,6 +37,14 @@ grep -rn "TODO(owner)" app components lib content
 
 ---
 
+## Website Copy, December 2026 (implemented 2026-12-18)
+
+The owner's "Bodies and Pilates_Website Copy_12/2026" is the source of truth for Home, Classes & Experiences (`/classes`), Our Philosophy (`/our-philosophy`, new), Meet the Team (`/meet-the-team`, new), and targeted edits to Contact, Schedule, Pricing (text only, prices frozen), and FAQs. Nav: Schedule, Pricing, Classes & Experiences, Our Philosophy, Meet the Team, Contact, FAQs (slugs unchanged; desktop nav splits around the logo).
+- Six class cards (incl. Mat Work / Off the Reformer): `EXPERIENCE_CLASSES` in `lib/classes.ts`. Mat Work is not in Mindbody yet: no slug, no detail page, links go to `/classes#mat-work`.
+- [ ] Mat Work photo: no mat-class photo exists; its cards use `supine-bridge-with-band.jpg` until one is supplied.
+- FAQs carry a `category` (five groups, owner's order). The old "I just signed up" entry was folded into "What happens in my first class?".
+- Home testimonials: four Google reviews prepended (`HOME_PAGE_TESTIMONIALS`); /intro-offer keeps `HOME_TESTIMONIALS`.
+
 ## Owner TODO list
 
 ### Booking map (live)
@@ -72,15 +80,11 @@ Per-price links are classic MindBody URLs (`https://clients.mindbodyonline.com/c
 - [ ] Optional: maximum class size, the strongest proof point (`app/page.tsx`).
 
 ### Team (`lib/team.ts`)
-Owner-confirmed October 12, 2026: four instructors at launch, each with an owner-identified photo. Naira Sarkian (Founder and Owner), Sita Acevedo, Theresia Bunch, Hannah Pink. Cards show photo, name, role (Naira only), classes taught (Naira, Theresia, Hannah: Full Body; Sita: Full Body and Flexibility), and a "Book with [First Name]" link to /schedule.
-- [ ] Five bullets per instructor: specialty, years teaching, certifications, teaching style, what to expect. Requested from the instructors. Each bullet renders only once it has real text in `lib/team.ts` (`bio`); nothing is shown or invented until then. Bios are also gated by `SHOW_BIOS = false` (go-live decision): fill in all four, then flip it to true.
+Owner's official Meet the Team set (Canva design, December 14, 2026): seven instructors. Naira Sarkian (Founder and Owner), Marlyn Ortiz, Hannah Pink, Enrika Navikaite, Altara Michelle, McKinsey Shea, Bella Massey. Substitute instructors are not on the roster and are not shown anywhere. Cards show the Canva portrait, name, role (Naira only), the four bio facts, and a "Book with [First Name]" link to /schedule.
+- [x] Bios: four facts per instructor (hometown, certification, favorite exercise, fun fact), verbatim from the cleaned Canva text (meet-the-team-bios-cleaned-2026-12-14.md). Favorite exercise and fun fact render in quotation marks as the instructor's own words. Nothing else is added. `SHOW_BIOS = true`.
+- [ ] Who teaches which class is unknown, so `teaches` is empty for all seven and the "Teaches" line does not render. Fill it in once confirmed.
 - [ ] Naira's founder story, in her own words. The founder block on /about shows her two photos, name, and title until it arrives.
-- Draft details from the old site, for the instructors to confirm or replace when they send their bullets (not shown on the site):
-  - Sita: certified movement instructor in Pilates and GYROTONIC; aerialist and aerial choreographer; specialties core stability, creative sequencing, prop work.
-  - Theresia: BS in Kinesiology (pre-physical therapy); 15 years as a classical ballerina; challenging, creative flows grounded in movement science.
-  - Hannah: certified through Integrated Movement and Wellness; professional dancer; breathwork, anatomical awareness, post-injury support alongside physical therapists.
-- [ ] Not on the site until the owner identifies their photos: Marlyn Ortiz, Altara Michelle, McKinsey Shea, Ashley Aldred, Deanna Garzillo, Enrika Navikaite. Their earlier research notes (Marlyn's movement-coach background and celebrity-client credit, Altara's gymnastics and cheer background) are in git history and need each instructor's approval before use. No record was found for Bella Massey.
-- A former instructor appears in the photo set. She gets no profile, name mention, or solo feature anywhere on the site.
+- Not on the site: Ashley Aldred, Deanna Garzillo (not in the Meet the Team set). A former instructor appears in the photo set. She gets no profile, name mention, or solo feature anywhere on the site.
 - [ ] In MindBody, assign an instructor to every class: 26 of 38 sessions in the week of Oct 12 showed none. Clients choose by instructor.
 - [ ] Abs and Assets: a 1 to 2 sentence description, level, and who it is for (its block on /classes shows the class and its photos without one).
 - If the section cannot be complete before launch, set `SHOW_TEAM = false`.
@@ -117,7 +121,7 @@ The owner selected 47 files (46 selects plus Naira's third photo) on October 12,
 | Classes, Pricing | Private and duet | private-coaching-with-ring-landscape.mp4 (poster studio-wide-logo-wall.jpg), private-hands-on-assist-kneeling.mp4, private-assisting-client-on-chair.mp4, private-hands-on-shoulder-assist.mp4, duet-two-clients-on-chair.jpg |
 | Intro offer | Hero (desktop) | group-class-kneeling-leg-press.jpg |
 | About | Founder block | instructor-portrait-with-ball-taupe-set.jpg (main), instructor-portrait-standing-on-chair.jpg (secondary) |
-| About | Team cards | Naira: naira-sarkian-standing-chair-back.jpg (so her main photo is not repeated); Sita: instructor-headshot-black-tee.jpg; Theresia: instructor-headshot-black-cami.jpg; Hannah: instructor-headshot-one-shoulder-top.jpg |
+| About | Team cards | The seven Canva Meet the Team portraits, `[first]-[last]-instructor-portrait.jpg` (imported 2026-12-14 with `python3 scripts/import_media.py --merge`, source folder "10 Team portraits") |
 | About | Studio gallery | studio-wide-empty-room.jpg, studio-wide-logo-wall.jpg, studio-tour-logo-wall-video.mp4, studio-wide-reformers-and-boxes.jpg, studio-logo-wall-chair-interior.jpg, entry-bench-patent-drawings.jpg |
 | About | Community (Instagram) | branded-matcha-cup-logo.jpg, social-sunglasses-pose-on-reformer.jpg |
 | Blog | Index header | artistic-black-and-white-reformer-pose.jpg |

@@ -1,6 +1,6 @@
 import { CtaLink } from "@/components/ui/cta-link";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { faqById, TEASER_FAQ_IDS } from "@/lib/faqs";
+import { faqById, plainAnswer, TEASER_FAQ_IDS } from "@/lib/faqs";
 
 export function FaqTeaser() {
   const faqs = TEASER_FAQ_IDS.map(faqById);
@@ -17,7 +17,7 @@ export function FaqTeaser() {
           {faqs.map((f) => (
             <div key={f.id} className="py-6">
               <dt className="font-serif text-2xl text-brown-900">{f.question}</dt>
-              <dd className="mt-3 font-sans text-base leading-[1.75] text-charcoal-800/85">{f.answer}</dd>
+              <dd className="mt-3 font-sans text-base leading-[1.75] text-charcoal-800/85">{f.answer && plainAnswer(f.answer)}</dd>
             </div>
           ))}
         </dl>

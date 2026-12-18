@@ -5,20 +5,27 @@
  * Unlimited detail in lib/pricing.ts and some blog posts. Search for the old
  * name there when renaming.)
  *
- * Every format is small-group reformer Pilates except Private (and its Duet
- * option). Group classes are 50 minutes (confirmed from the Mindbody
- * schedule).
- * TODO(owner): confirm the difficulty level and the "who it is for" line for
- * each format, and send a description for Abs and Assets.
+ * Five group classes plus Private (and its Duet option), December 2026.
+ * Names, focus, level, and descriptions are the owner's own copy, word for
+ * word ("Bodies & Pilates_Website Copy_12/2026", Classes & Experiences page).
+ * Group classes are 50 minutes. The old Beginner, Full Body, Flexibility, and
+ * Abs and Assets URLs redirect to /classes (next.config.mjs).
+ * TODO(owner): a "who it is for" line for each class except Pilates Classics.
  */
 import { PRIVATE } from "@/lib/pricing";
 
-export type ClassSlug = "beginner" | "fullbody" | "flexibility" | "private";
+export type ClassSlug =
+  | "bp-signature-flow"
+  | "athletic-sculpt"
+  | "fusion-sculpt"
+  | "pilates-classics"
+  | "stretch-and-restore"
+  | "private";
 
 export interface ClassFormat {
   slug: ClassSlug;
   name: string;
-  /** Kept from the existing site for SEO. Used as the detail page title tag + H1. */
+  /** Used as the detail page title tag + H1. */
   pageTitle: string;
   /** Optional title tag when "pageTitle | Bodies and Pilates" runs past about 60 characters. */
   seoTitle?: string;
@@ -26,83 +33,96 @@ export interface ClassFormat {
   level: string;
   duration: string;
   oneLiner: string;
-  /** The old site's class description: two or three plain sentences, in the studio's voice. */
+  /** The class description, in the studio's voice. */
   blurb: string;
-  forWho: string;
+  /** Only where the owner has written one. */
+  forWho?: string;
   description: string;
-  expect: string[];
+  /** The owner's "Focus" words for the class. */
+  focus?: string[];
+  expect?: string[];
 }
 
+/** A group class from the owner's copy: name, focus, level, and her description. */
+const groupClass = (c: {
+  slug: ClassSlug;
+  name: string;
+  pageTitle: string;
+  seoTitle?: string;
+  metaDescription: string;
+  level: string;
+  focus: string[];
+  description: string;
+  forWho?: string;
+}): ClassFormat => ({
+  ...c,
+  duration: "50 minutes",
+  oneLiner: `Focus: ${c.focus.join(", ")}. ${c.level}.`,
+  blurb: c.description,
+});
+
 export const CLASSES: ClassFormat[] = [
-  {
-    slug: "beginner",
-    name: "Beginner",
-    pageTitle: "Beginner Pilates Classes in North Hollywood",
+  groupClass({
+    slug: "bp-signature-flow",
+    name: "BP Signature Flow",
+    pageTitle: "BP Signature Flow Pilates Class in North Hollywood",
+    seoTitle: "BP Signature Flow, North Hollywood | Bodies and Pilates",
     metaDescription:
-      "Beginner reformer Pilates classes in North Hollywood. Small groups, real coaching on form, no experience needed. Book your $25 first class.",
-    level: "Beginner",
-    duration: "50 minutes",
-    oneLiner: "The fundamentals of reformer Pilates at a steady pace, with detailed coaching on form.",
-    blurb:
-      "New to the reformer? Our Beginner class takes it slow and teaches you the basics: the springs, the footbar, and how to find your alignment. Your instructor coaches your form the whole way through.",
-    forWho:
-      "First-timers, anyone returning after time off, people working around restrictions, and regulars who want to sharpen the basics.",
+      "BP Signature Flow: our signature high-intensity, full-body Pilates class in North Hollywood. 50 minutes, 7 people max. Your first class is $25.",
+    level: "Level 4/5",
+    focus: ["Strength", "Endurance", "Mobility", "Stability"],
     description:
-      "Small-group reformer Pilates built on the fundamentals. A slower-paced, full-body class that teaches you how the reformer works, how to find your alignment, and how to move with control before the work gets more complex.",
-    expect: [
-      "Your instructor sets you up on the reformer and explains the springs and footbar.",
-      "Foundational footwork, core, and arm work at a steady pace.",
-      "Coaching on your form throughout, with modifications whenever you need them.",
-      "A short stretch to close, so you leave knowing what you worked and why.",
-    ],
-  },
-  {
-    slug: "fullbody",
-    name: "Full Body",
-    // Previously "Mat Pilates Classes in North Hollywood". Changed because the
-    // studio does not run mat classes; every group class is on the reformer.
-    pageTitle: "Full Body Reformer Pilates Classes in North Hollywood",
-    seoTitle: "Full Body Reformer Pilates, North Hollywood | Bodies and Pilates",
+      "Classic for a reason. Our signature high-intensity, full-body class blends core Pilates principles with fresh, intentional sequencing to elevate your overall fitness and leave you feeling strong, lengthened, and energized.",
+  }),
+  groupClass({
+    slug: "athletic-sculpt",
+    name: "Athletic Sculpt",
+    pageTitle: "Athletic Sculpt Pilates Class in North Hollywood",
+    seoTitle: "Athletic Sculpt Pilates, North Hollywood | Bodies and Pilates",
     metaDescription:
-      "Full Body reformer Pilates in North Hollywood: lower body, upper body, and core in one small-group class. Start with a $25 first class.",
-    level: "Moderate to challenging, best after a few Beginner classes",
-    duration: "50 minutes",
-    oneLiner: "The classic class: resistance training for legs, arms, and core on the reformer and props.",
-    blurb:
-      "This is our classic class. We work your legs, arms, and core on the reformer, with props when you want more. If you know the basics, start here.",
-    forWho:
-      "Clients who know the reformer basics and want a complete strength workout. Brand new? Start with Beginner.",
+      "Athletic Sculpt in North Hollywood: heavier springs, quicker transitions, and more reps to strengthen, sculpt, and tone. 7 people max. First class $25.",
+    level: "Level 5/5",
+    focus: ["Strength", "Sculpt", "Tone"],
     description:
-      "Small-group reformer Pilates that works the whole body. Resistance training on the reformer, plus props, targets the lower body, upper body, and core in a single class.",
-    expect: [
-      "A warm-up that wakes up breath, core, and hips.",
-      "Lower body, upper body, and core sequences on the reformer, with props for added challenge.",
-      "Spring changes and modifications so the work fits your level.",
-      "A cool-down stretch before you step off the reformer.",
-    ],
-  },
-  {
-    slug: "flexibility",
-    name: "Flexibility",
-    pageTitle: "Pilates for Flexibility in North Hollywood",
+      "Turn up the intensity with heavier springs, quicker transitions, and more reps to target and fatigue each muscle group. Amplify progress with lots of layers and props to strengthen, sculpt, and tone the entire body.",
+  }),
+  groupClass({
+    slug: "fusion-sculpt",
+    name: "Fusion Sculpt [Reformer + Chair]",
+    pageTitle: "Fusion Sculpt: Reformer and Chair Pilates in North Hollywood",
+    seoTitle: "Fusion Sculpt Pilates, North Hollywood | Bodies and Pilates",
     metaDescription:
-      "Flexibility-focused reformer Pilates in North Hollywood. Restorative stretching with spring support in a small group. Your first class is $25.",
-    level: "All levels, gentle",
-    duration: "50 minutes",
-    oneLiner: "Restorative reformer work and active stretching to release tightness.",
-    blurb:
-      "Feeling tight? Our Flexibility class is slower and restorative, with the springs supporting every stretch. Expect work for your hips, spine, and shoulders, and a calm finish.",
-    forWho:
-      "Anyone feeling tight, recovering from a hard week of training, or wanting to move more easily day to day.",
+      "Fusion Sculpt in North Hollywood: a dynamic reformer and stability chair Pilates class for coordination and total-body control. First class $25.",
+    level: "Level 4.5/5",
+    focus: ["Balance", "Control", "Strength", "Endurance"],
     description:
-      "Small-group reformer Pilates with a restorative focus. The springs support your stretches, so you can lengthen safely, improve mobility, and let go of stress.",
-    expect: [
-      "Breath work to slow down and settle in.",
-      "Active stretches on the reformer, with spring support to ease you deeper.",
-      "Mobility work for the hips, spine, and shoulders.",
-      "A calm finish that leaves you looser than you arrived.",
-    ],
-  },
+      "This dynamic reformer and stability chair class challenges your coordination, awareness, and total-body control as you transition between apparatuses during a thoughtfully layered flow.",
+  }),
+  groupClass({
+    slug: "pilates-classics",
+    name: "Pilates Classics",
+    pageTitle: "Pilates Classics: Pilates Fundamentals in North Hollywood",
+    seoTitle: "Pilates Classics, North Hollywood | Bodies and Pilates",
+    metaDescription:
+      "Pilates Classics in North Hollywood: master the essentials and build a strong foundation. All levels, 7 people max. Your first class is $25.",
+    level: "All levels",
+    focus: ["Fundamentals"],
+    forWho: "Anyone just starting out, working with limitations, or brushing up on the basics.",
+    description:
+      "Just starting out, working with limitations, or brushing up on the basics? Master the essentials, gain confidence on the equipment, and build a strong foundation in proper movement, technique, and alignment.",
+  }),
+  groupClass({
+    slug: "stretch-and-restore",
+    name: "Stretch & Restore",
+    pageTitle: "Stretch & Restore Pilates Class in North Hollywood",
+    seoTitle: "Stretch & Restore Pilates, North Hollywood | Bodies and Pilates",
+    metaDescription:
+      "Stretch & Restore in North Hollywood: an active stretching Pilates class for flexibility, mobility, and posture. 7 people max. First class $25.",
+    level: "Level 2.5/5",
+    focus: ["Flexibility", "Mobility", "Posture"],
+    description:
+      "This class prioritizes fluid movement and functional mobility through strength and control. Reset with an active stretching session where you hold, press, and work through positions that keep your muscles engaged. Move into full ranges of motion and leave feeling looser, taller, and re-energized.",
+  }),
   {
     slug: "private",
     name: "Private",
@@ -129,16 +149,8 @@ export const CLASSES: ClassFormat[] = [
 
 export const GROUP_CLASSES = CLASSES.filter((c) => c.slug !== "private");
 
-/** On the weekly schedule; no detail page yet (it has a block on /classes). */
-export const ABS_AND_ASSETS = {
-  slug: "abs-and-assets",
-  name: "Abs and Assets",
-  duration: "50 minutes",
-  oneLiner: "A 50-minute reformer class on our weekly schedule.",
-} as const;
-
-/** The four group classes by name, in schedule order. */
-export const GROUP_CLASS_NAMES = [...GROUP_CLASSES.map((c) => c.name), ABS_AND_ASSETS.name];
+/** The five group classes by name, in schedule order. */
+export const GROUP_CLASS_NAMES = GROUP_CLASSES.map((c) => c.name);
 
 /** "A, B, C, and D" */
 export const listWithAnd = (items: string[]) =>
@@ -149,20 +161,19 @@ const duetOffer = PRIVATE.find((o) => o.id === "duet")!;
 export interface LineupEntry {
   key: string;
   name: string;
-  /** The class's detail page (or its block on /classes). */
+  /** The class's detail page. */
   href: string;
   /** The description the codebase already uses for it. */
   description: string;
 }
 
 /**
- * The six ways in, as the Home carousel shows them: the four group classes,
+ * The seven ways in, as the Home carousel shows them: the five group classes,
  * then Private and its Duet option (which shares the Private page). Names and
  * descriptions come from the entries above and the Duet offer.
  */
 export const CLASS_LINEUP: LineupEntry[] = [
   ...GROUP_CLASSES.map((c) => ({ key: c.slug, name: c.name, href: `/classes/${c.slug}`, description: c.oneLiner })),
-  { key: ABS_AND_ASSETS.slug, name: ABS_AND_ASSETS.name, href: `/classes#${ABS_AND_ASSETS.slug}`, description: ABS_AND_ASSETS.oneLiner },
   ...CLASSES.filter((c) => c.slug === "private").map((c) => ({
     key: c.slug,
     name: c.name,
@@ -177,3 +188,82 @@ export const classBySlug = (slug: ClassSlug) => {
   if (!c) throw new Error(`Unknown class: ${slug}`);
   return c;
 };
+
+/**
+ * The six class cards on Home (Module 4) and Classes & Experiences (Module 3),
+ * verbatim from the owner's "Bodies and Pilates_Website Copy_12/2026". The
+ * card names follow that document, so Fusion Sculpt reads "(Reformer + Chair)"
+ * here while CLASSES above keeps the Mindbody square brackets for the detail
+ * page and schedule.
+ *
+ * Mat Work / Off the Reformer is not bookable in Mindbody yet and has no
+ * detail page, so `slug` is null: its cards link to /classes#mat-work and the
+ * page's general booking buttons, never to a made-up Mindbody link.
+ */
+export interface ExperienceClass {
+  /** Anchor id on /classes. */
+  id: string;
+  /** The class's detail page slug, or null when it has none (Mat Work). */
+  slug: ClassSlug | null;
+  name: string;
+  focus: string;
+  level: string;
+  description: string;
+}
+
+export const EXPERIENCE_CLASSES: ExperienceClass[] = [
+  {
+    id: "pilates-classics",
+    slug: "pilates-classics",
+    name: "Pilates Classics",
+    focus: "Fundamentals",
+    level: "All",
+    description:
+      "Just starting out, working with limitations, or brushing up on the basics? Master the essentials, gain confidence on the equipment, and build a strong foundation in proper movement, technique, and alignment.",
+  },
+  {
+    id: "fusion-sculpt",
+    slug: "fusion-sculpt",
+    name: "Fusion Sculpt (Reformer + Chair)",
+    focus: "Balance | Control | Strength | Endurance",
+    level: "4.5/5",
+    description:
+      "This dynamic reformer and stability chair class challenges your coordination, awareness, and total-body control as you transition between apparatuses during a thoughtfully layered flow.",
+  },
+  {
+    id: "bp-signature-flow",
+    slug: "bp-signature-flow",
+    name: "BP Signature Flow",
+    focus: "Strength | Endurance | Mobility | Stability",
+    level: "4/5",
+    description:
+      "Classic for a reason. Our signature high-intensity, full-body class blends core Pilates principles with fresh, intentional sequencing to elevate your overall fitness and leave you feeling strong, lengthened, and energized.",
+  },
+  {
+    id: "athletic-sculpt",
+    slug: "athletic-sculpt",
+    name: "Athletic Sculpt",
+    focus: "Strength | Sculpt | Tone",
+    level: "5/5",
+    description:
+      "Turn up the intensity with heavier springs, quicker transitions, and more reps to target and fatigue each muscle group. Amplify progress with lots of layers and props to strengthen, sculpt, and tone the entire body.",
+  },
+  {
+    id: "stretch-and-restore",
+    slug: "stretch-and-restore",
+    name: "Stretch & Restore",
+    focus: "Flexibility | Mobility | Posture",
+    level: "2.5/5",
+    description:
+      "This class prioritizes fluid movement and functional mobility through strength and control. Reset with an active stretching session where you hold, press, and work through positions that keep your muscles engaged. Move into full ranges of motion and leave feeling looser, taller, and re-energized.",
+  },
+  {
+    id: "mat-work",
+    slug: null,
+    name: "Mat Work / Off the Reformer",
+    focus: "Strength | Stability | Control",
+    level: "All",
+    description:
+      "Keep things simple (yet seriously effective) using your body weight and props on the mat. This challenging, full-body workout emphasizes form and precision, the perfect companion to your reformer routine.",
+  },
+];

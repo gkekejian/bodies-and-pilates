@@ -1,4 +1,3 @@
-import { CtaLink } from "@/components/ui/cta-link";
 import { PageHero } from "@/components/sections/section-heading";
 import { HoursList } from "@/components/sections/hours-list";
 import { InstagramIcon } from "@/components/layout/footer";
@@ -8,7 +7,7 @@ import { ADDRESS, EMAIL, INSTAGRAM, MAPS_EMBED_URL, MAPS_URL, PHONE } from "@/li
 import { MEDIA } from "@/lib/media";
 
 export const metadata = pageMetadata({
-  title: "Contact | Bodies and Pilates North Hollywood",
+  title: "Contact, Hours & Parking | Bodies and Pilates North Hollywood",
   description:
     "Contact Bodies and Pilates at 5251 Vineland Ave, Suite 6, North Hollywood. Call or text 818-813-4446, or email us. First class $25.",
   path: "/contact",
@@ -21,6 +20,8 @@ const breadcrumb = breadcrumbSchema([
 
 const card = "bg-cream-50 p-6 shadow-[0_1px_3px_rgba(43,42,39,0.10),0_8px_24px_rgba(43,42,39,0.05)] sm:p-8";
 const link = "text-brown-700 underline-offset-4 hover:text-brown-500 hover:underline";
+// Phone, email, and Instagram in Get in Touch are always underlined so they read as links.
+const contactLink = "text-brown-700 underline underline-offset-4 hover:text-brown-500";
 
 export default function ContactPage() {
   return (
@@ -32,7 +33,6 @@ export default function ContactPage() {
         title="Visit Us in North Hollywood"
         banner={MEDIA.receptionWall}
         tone="dark"
-        intro={<p>Questions about classes, pricing, or your first visit? Call us, text us, or send an email.</p>}
       />
 
       <div className="bg-cream-100 py-16 sm:py-20">
@@ -40,7 +40,7 @@ export default function ContactPage() {
           <div className="space-y-8">
             <section className={card} aria-labelledby="get-in-touch">
               <h2 id="get-in-touch" className="font-serif text-3xl text-brown-900">
-                Get in touch
+                Get in Touch
               </h2>
               <dl className="mt-6 space-y-5 font-sans text-sm">
                 <div>
@@ -58,7 +58,7 @@ export default function ContactPage() {
                 <div>
                   <dt className="font-medium text-charcoal-800">Call</dt>
                   <dd className="mt-1">
-                    <a href={PHONE.tel} className={link}>
+                    <a href={PHONE.tel} className={contactLink}>
                       {PHONE.display}
                     </a>
                   </dd>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                 <div>
                   <dt className="font-medium text-charcoal-800">Text us</dt>
                   <dd className="mt-1">
-                    <a href={PHONE.sms} className={link}>
+                    <a href={PHONE.sms} className={contactLink}>
                       Text {PHONE.display}
                     </a>
                   </dd>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                 <div>
                   <dt className="font-medium text-charcoal-800">Email</dt>
                   <dd className="mt-1">
-                    <a href={`mailto:${EMAIL}`} className={`${link} break-all`}>
+                    <a href={`mailto:${EMAIL}`} className={`${contactLink} break-all`}>
                       {EMAIL}
                     </a>
                   </dd>
@@ -86,7 +86,7 @@ export default function ContactPage() {
                       href={INSTAGRAM.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${link} inline-flex items-center gap-2`}
+                      className={`${contactLink} inline-flex items-center gap-2`}
                     >
                       <InstagramIcon className="size-4" />
                       {INSTAGRAM.handle}
@@ -98,7 +98,7 @@ export default function ContactPage() {
 
             <section className={card} aria-labelledby="hours-heading">
               <h2 id="hours-heading" className="mb-4 font-serif text-3xl text-brown-900">
-                Studio hours
+                Studio Hours
               </h2>
               <HoursList />
             </section>
@@ -108,37 +108,17 @@ export default function ContactPage() {
                 Parking
               </h2>
               <p className="mt-3 font-sans text-sm leading-relaxed text-charcoal-800/80">
-                A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on
-                the street: metered street parking is available on Weddington St and Vineland Ave. Arrive at least 10 minutes
-                early for your first class.
+                Metered/street parking is available on Weddington St, McCormick St, and Vineland Ave, and a few retail
+                parking spots are available in the Muse Apartments garage. If it&rsquo;s your first class, please plan to
+                arrive 10 minutes early.
               </p>
             </section>
           </div>
 
           <div className="space-y-8">
-            {/* No message form at launch: no form webhook was supplied, and a form
-                that submits nowhere does not ship. Call, text, and email go
-                straight to the studio. */}
-            <section className={card} aria-labelledby="reach-heading">
-              <h2 id="reach-heading" className="font-serif text-3xl text-brown-900">
-                Call, text, or email
-              </h2>
-              <p className="mt-3 font-sans text-sm leading-relaxed text-charcoal-800/80">
-                Call or text the studio line, or email Naira directly.
-              </p>
-              <div className="mt-6 flex flex-col gap-3">
-                <CtaLink href={PHONE.tel} className="w-full">
-                  Call {PHONE.display}
-                </CtaLink>
-                <CtaLink href={PHONE.sms} variant="outline" className="w-full">
-                  Text {PHONE.display}
-                </CtaLink>
-                <CtaLink href={`mailto:${EMAIL}`} variant="outline" className="w-full">
-                  Email us
-                </CtaLink>
-              </div>
-            </section>
-
+            {/* No message form at launch: no form webhook was supplied. The "Call,
+                text, or email" block was removed (Website Copy, December 2026) as
+                redundant with Get in Touch. */}
             <div className={`${card} overflow-hidden p-0 sm:p-0`}>
               <iframe
                 title={`Map: Bodies and Pilates, ${ADDRESS.oneLine}`}

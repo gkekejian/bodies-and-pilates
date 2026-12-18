@@ -3,7 +3,7 @@ import { HoursList } from "@/components/sections/hours-list";
 import { MindbodyScheduleWidget } from "@/components/mindbody/schedule-widget";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { MINDBODY, PHONE, GRIP_SOCKS_LINE } from "@/lib/site";
+import { MINDBODY, PHONE } from "@/lib/site";
 import { STOCK } from "@/lib/media";
 
 export const metadata = pageMetadata({
@@ -25,7 +25,7 @@ export default function SchedulePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumb) }} />
 
-      <PageHero display="Book Your Session" title="Class Schedule" banner={STOCK.groupSideBend} focus="object-[50%_55%]" />
+      <PageHero display="Book Your Session" title="Class Schedule" titleAbove banner={STOCK.groupSideBend} focus="object-[50%_55%]" />
 
       {/* booking-1-top.png: the timetable on a rounded off-white card that starts
           right under the tan banner, on the theme dark brown band. */}
@@ -34,15 +34,14 @@ export default function SchedulePage() {
 
           {/* First-timer strip, directly above the widget. */}
           <aside
-            aria-label="New here?"
+            aria-label="New to Bodies and Pilates?"
             className="mb-8 border-l-2 border-theme-dark bg-theme-cream px-5 py-4 font-sans text-sm leading-relaxed text-charcoal-800/85"
           >
             <p>
-              <span className="font-medium text-charcoal-900">New here?</span> Arrive at least 10 minutes early to meet your
-              instructor and get set up on the reformer.
+              <span className="font-medium text-charcoal-900">New to Bodies and Pilates?</span> Plan to arrive 10 minutes
+              early to meet your instructor and get settled on the reformer. Please bring grip socks (available for
+              purchase) and form-fitting clothes you can move in. We can&rsquo;t wait to meet you!
             </p>
-            <p>{GRIP_SOCKS_LINE}</p>
-            <p>Wear form-fitting clothes you can move in.</p>
           </aside>
 
           {/* Primary path: the live Mindbody timetable. */}

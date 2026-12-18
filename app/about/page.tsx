@@ -28,15 +28,15 @@ const breadcrumb = breadcrumbSchema([
 const neighborhoods = [
   {
     name: "North Hollywood",
-    body: `We are at ${ADDRESS.street}. A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.`,
+    body: `We are at ${ADDRESS.street}. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.`,
   },
   {
     name: "Toluca Lake",
-    body: "Head west along Riverside Dr, then north on Vineland Ave. A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
+    body: "Head west along Riverside Dr, then north on Vineland Ave. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.",
   },
   {
     name: "Valley Village",
-    body: "Magnolia Blvd brings you east toward Vineland Ave. A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.",
+    body: "Magnolia Blvd brings you east toward Vineland Ave. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.",
   },
   {
     name: "Studio City",
@@ -111,7 +111,14 @@ export default function AboutPage() {
         title="About Bodies and Pilates"
         banner={MEDIA.studioLogoWallChair}
         tone="dark"
-        intro={<p>We are an independent, woman-owned reformer Pilates studio in North Hollywood.</p>}
+        intro={
+          // The owner's "Our Roots" copy (Website Copy, December 2026).
+          <p>
+            Bodies and Pilates is an independent, woman-owned Pilates studio in North Hollywood. We opened our doors in
+            2024 with a desire to share the true essence of Pilates the way it was originally meant to be practiced:
+            rooted in precise form and intentional movement that carries over into everyday life.
+          </p>
+        }
       />
 
       {/* Founder. TODO(owner): Naira's founder story in her own words. Until it

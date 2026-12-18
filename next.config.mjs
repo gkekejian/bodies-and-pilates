@@ -104,6 +104,14 @@ const nextConfig = {
 
       // Consolidated pages (no doorway pages, one team section)
       moved("/classes/reformer", "/classes"),
+      // Class lineup change (December 2026): five group classes replaced
+      // Beginner, Full Body, Flexibility, and Abs and Assets. "fullbody" was
+      // the real slug; "full-body" covers the hyphenated form.
+      moved("/classes/beginner", "/classes"),
+      moved("/classes/fullbody", "/classes"),
+      moved("/classes/full-body", "/classes"),
+      moved("/classes/flexibility", "/classes"),
+      moved("/classes/abs-and-assets", "/classes"),
       moved("/instructors", "/about#team"),
       moved("/instructors/:slug", "/about#team"),
       moved("/locations", "/about#neighborhoods"),

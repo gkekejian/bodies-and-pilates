@@ -4,6 +4,11 @@ Import the owner's photo and video selects into the site.
 
 Usage:
     python3 scripts/import_media.py [SOURCE_DIR]
+    python3 scripts/import_media.py --merge SOURCE_DIR
+
+--merge adds or replaces only the listed assets found in SOURCE_DIR and keeps
+every other manifest entry, for a small batch (e.g. the Meet the Team
+portraits in "10 Team portraits") when the full library is not at hand.
 
 SOURCE_DIR defaults to ./pilates-media-library. It may hold the files under
 their final names (Route A) or under their Google Drive names, which end with
@@ -166,14 +171,23 @@ def make_og(photo_path: Path):
 
 
 def main():
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "pilates-media-library"
+    args = sys.argv[1:]
+    merge = "--merge" in args
+    args = [a for a in args if a != "--merge"]
+    if merge and not args:
+        sys.exit("--merge needs a SOURCE_DIR")
+    src = Path(args[0]) if args else ROOT / "pilates-media-library"
     if not src.is_dir():
         sys.exit(f"Source folder not found: {src}")
     for d in (OUT_PHOTOS, OUT_VIDEO, OUT_POSTERS, OUT_OG):
         d.mkdir(parents=True, exist_ok=True)
 
     files = index_source(src)
-    manifest = {"photos": {}, "videos": {}, "og": None}
+    previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"photos": {}, "videos": {}, "og": None}
+    if merge:
+        manifest = {"photos": dict(previous.get("photos", {})), "videos": dict(previous.get("videos", {})), "og": previous.get("og")}
+    else:
+        manifest = {"photos": {}, "videos": {}, "og": None}
     missing = []
     held = []
     for final, camera, folder in SOURCES:
@@ -182,6 +196,8 @@ def main():
             continue
         path = find(files, final, camera)
         if not path:
+            if merge:
+                continue
             missing.append(f"{final} ({camera}, {folder})")
             continue
         if final.endswith(".mp4"):
@@ -193,7 +209,6 @@ def main():
     # Files written by scripts/encode_hero_video.sh (the hero poster and the
     # stills cut from the hero video) are not in the photo library; keep their
     # entries so a re-import does not drop them from the site.
-    previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"photos": {}}
     for name in HERO_VIDEO_FILES:
         if name in previous.get("photos", {}) and (OUT_PHOTOS / name).exists():
             manifest["photos"][name] = previous["photos"][name]

@@ -76,11 +76,45 @@ const CLASSPASS_REVIEWS: Testimonial[] = [
 ];
 
 /**
+ * Four Google reviews from the owner's Website Copy (December 2026), Home
+ * Module 7, verbatim with their attributions. Home shows them first.
+ */
+const GOOGLE_REVIEWS_12_2026: Testimonial[] = [
+  {
+    id: "google-carla",
+    quote:
+      "If you're looking for the best reformer Pilates in North Hollywood, this is it. I’ve been taking the Full Body classes at Bodies and Pilates and the results are incredible. Naira and the other instructors are experts at cueing and hands-on adjustments, which has helped my posture and core strength tremendously.",
+    attribution: "Carla via Google Reviews",
+  },
+  {
+    id: "google-natia",
+    quote:
+      "I don’t usually write reviews but I had to for this place. I’ve tried a few Pilates studios before and this one just feels different. It’s really clean, the vibe is super chill, and it’s not intimidating at all. The instructors are really sweet but also make sure you’re doing everything right, which I appreciate because I actually feel the workout way more.",
+    attribution: "Natia via Google Reviews",
+  },
+  {
+    id: "google-lianna",
+    quote:
+      "I absolutely love this Pilates studio! Every instructor I’ve taken has been exceptional, and the level of care, attention, and professionalism is truly unmatched.",
+    attribution: "Lianna via Google Reviews",
+  },
+  {
+    id: "google-bernadett",
+    quote:
+      "Bodies and Pilates is a wonderful studio! I came into the studio knowing nothing about reformer Pilates, and now I feel confident around a reformer. Naira and the entire team have created a warm and welcoming space.",
+    attribution: "Bernadett via Google Reviews",
+  },
+];
+
+/**
  * Home and intro offer: the old site's three reviews first, as its slideshow
  * ran them, then the ClassPass reviews. The first old review is the full text
  * of the owner-supplied excerpt, so the excerpt is not repeated here.
  */
 export const HOME_TESTIMONIALS: Testimonial[] = [...OLD_SITE_REVIEWS, ...CLASSPASS_REVIEWS];
+
+/** Home only: the four Google reviews prepended to the existing set (the intro offer page keeps HOME_TESTIMONIALS). */
+export const HOME_PAGE_TESTIMONIALS: Testimonial[] = [...GOOGLE_REVIEWS_12_2026, ...HOME_TESTIMONIALS];
 
 /** About: all six, the client review first. */
 export const ABOUT_TESTIMONIALS: Testimonial[] = [CLIENT_REVIEW, ...CLASSPASS_REVIEWS];

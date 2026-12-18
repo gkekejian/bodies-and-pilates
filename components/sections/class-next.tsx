@@ -8,7 +8,7 @@ const link = "font-medium text-brown-700 underline underline-offset-4 hover:text
  * homepage (home, class page, post) now that the blog is out of the nav.
  */
 const READING: Record<ClassSlug, React.ReactNode> = {
-  beginner: (
+  "pilates-classics": (
     <>
       Before your first class, read{" "}
       <Link href="/blog/your-first-pilates-class-minute-by-minute" className={link}>
@@ -29,7 +29,7 @@ const READING: Record<ClassSlug, React.ReactNode> = {
       .
     </>
   ),
-  fullbody: (
+  "bp-signature-flow": (
     <>
       Planning your week? Read{" "}
       <Link href="/blog/how-often-should-you-do-pilates" className={link}>
@@ -46,7 +46,7 @@ const READING: Record<ClassSlug, React.ReactNode> = {
       .
     </>
   ),
-  flexibility: (
+  "stretch-and-restore": (
     <>
       Related reading:{" "}
       <Link href="/blog/is-pilates-good-for-back-pain" className={link}>
@@ -55,6 +55,32 @@ const READING: Record<ClassSlug, React.ReactNode> = {
       and{" "}
       <Link href="/blog/reformer-pilates-vs-yoga" className={link}>
         how reformer Pilates compares with yoga
+      </Link>
+      .
+    </>
+  ),
+  "athletic-sculpt": (
+    <>
+      Training hard? Read{" "}
+      <Link href="/blog/lagree-vs-reformer-pilates" className={link}>
+        how Lagree compares with reformer Pilates
+      </Link>{" "}
+      and{" "}
+      <Link href="/blog/why-small-pilates-classes-get-better-results" className={link}>
+        why small classes get better results
+      </Link>
+      .
+    </>
+  ),
+  "fusion-sculpt": (
+    <>
+      Related reading:{" "}
+      <Link href="/blog/what-is-reformer-pilates" className={link}>
+        what reformer Pilates is
+      </Link>{" "}
+      and{" "}
+      <Link href="/blog/7-things-to-look-for-in-a-pilates-studio" className={link}>
+        seven things to look for in a Pilates studio
       </Link>
       .
     </>

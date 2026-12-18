@@ -17,18 +17,26 @@ const LOGO = { src: "/images/bodies-and-pilates-logo-round-light.png", width: 13
 const LOGO_DARK = { src: "/images/bodies-and-pilates-logo-round.png", width: 1342, height: 1376 };
 const LOGO_ALT = "Bodies and Pilates logo";
 
-// Old-site labels for the old site's pages (Booking, Pricing, FAQs), in its
-// order, then the pages the rebuild added. Every href is unchanged. About and
-// Blog are out of the nav for now (owner request, October 29, 2026): /about
-// redirects to / until new photos and bios arrive, and the blog stays live and
-// in the sitemap without a nav link.
+// Old-site labels for the old site's pages, in its order, then the pages the
+// rebuild added. Every href is unchanged: "Booking" is now labeled "Schedule"
+// and "Classes" is "Classes & Experiences" (owner's Website Copy, December
+// 2026), with Our Philosophy and Meet the Team added and FAQs moved to the
+// end. About and Blog are out of the nav (owner request, October 29, 2026):
+// /about redirects to / and the blog stays live and in the sitemap without a
+// nav link.
 export const NAV_LINKS = [
-  { label: "Booking", href: "/schedule" },
+  { label: "Schedule", href: "/schedule" },
   { label: "Pricing", href: "/pricing" },
-  { label: "FAQs", href: "/faq" },
-  { label: "Classes", href: "/classes" },
+  { label: "Classes & Experiences", href: "/classes" },
+  { label: "Our Philosophy", href: "/our-philosophy" },
+  { label: "Meet the Team", href: "/meet-the-team" },
   { label: "Contact", href: "/contact" },
+  { label: "FAQs", href: "/faq" },
 ];
+
+/** Desktop: the nav splits around the centered logo (seven items do not fit on one side). */
+const NAV_LEFT = NAV_LINKS.slice(0, 3);
+const NAV_RIGHT = NAV_LINKS.slice(3);
 
 /** Blog posts open on plain text, so the header is solid there from the first paint. */
 const startsOverHero = (path: string) => !/^\/blog\/(?!page\/)[^/]+$/.test(path);
@@ -68,7 +76,21 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-full max-w-[1100px] items-center justify-between gap-3 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-5">
-        <span aria-hidden="true" className="hidden xl:block" />
+        <nav className="hidden items-center justify-end gap-6 xl:flex" aria-label="Main navigation">
+          {NAV_LEFT.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "banner-text whitespace-nowrap font-accent text-[15px] text-theme-cream underline-offset-[6px] transition-opacity duration-200 hover:opacity-80",
+                isActive(link.href) && "underline decoration-theme-cream/70 decoration-1"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
         <Link
           href="/"
           className="flex shrink-0 items-center py-1 transition-opacity hover:opacity-80"
@@ -85,8 +107,8 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 xl:flex" aria-label="Main navigation">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Main navigation, continued">
+          {NAV_RIGHT.map((link) => (
             <Link
               key={link.href}
               href={link.href}

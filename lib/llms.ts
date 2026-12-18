@@ -1,5 +1,5 @@
 import { CLASSES, GROUP_CLASS_NAMES, classBySlug } from '@/lib/classes'
-import { FAQS } from '@/lib/faqs'
+import { FAQS, plainAnswer } from '@/lib/faqs'
 import { COMMIT, FLEX, POLICY, PRIVATE, TRY, offerHref, type Offer } from '@/lib/pricing'
 import { TEAM, SHOW_BIOS, bioEntries } from '@/lib/team'
 import { SERVICE_AREAS } from '@/lib/areas'
@@ -34,10 +34,11 @@ const summary = `${SITE_NAME} is an independent boutique reformer Pilates studio
 
 const facts = [
   `- Address: ${ADDRESS.oneLine}`,
+  `- Opened: 2024. Independent and woman-owned.`,
   `- Phone: ${PHONE.display} (call or text)`,
   `- Email: ${EMAIL}`,
   `- Hours: ${HOURS.map((h) => `${h.short} ${h.label}`).join('; ')}`,
-  `- Parking: A few retail parking spots are available in the Museum Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St and Vineland Ave.`,
+  `- Parking: A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.`,
   `- Grip socks: ${GRIP_SOCKS_LINE}`,
   `- Cancellation: ${POLICY.cancellation}`,
   `- Memberships: ${POLICY.membership}`,
@@ -52,7 +53,9 @@ const facts = [
 const pages = [
   `- [Intro offer](${url('/intro-offer')}): $25 first class or the $105 One-Week Unlimited for first-timers`,
   `- [Pricing](${url('/pricing')}): every class pack, membership, and private session price with booking links`,
-  `- [Classes](${url('/classes')}): ${[...GROUP_CLASS_NAMES, classBySlug('private').name].slice(0, -1).join(', ')}, and ${classBySlug('private').name} formats`,
+  `- [Our Philosophy](${url('/our-philosophy')}): the studio's roots and method`,
+  `- [Meet the Team](${url('/meet-the-team')}): the seven instructors and their bios`,
+  `- [Classes & Experiences](${url('/classes')}): ${[...GROUP_CLASS_NAMES, classBySlug('private').name].slice(0, -1).join(', ')}, and ${classBySlug('private').name} formats`,
   `- [Schedule](${url('/schedule')}): live class timetable`,
   `- [FAQ](${url('/faq')}): pricing, what to wear, parking, policies, Lagree vs Pilates`,
   `- [Contact](${url('/contact')}): phone, text, email, map`,
@@ -79,8 +82,8 @@ export function llmsFullTxt() {
   const posts = getPublishedPosts()
   const team = TEAM.map(
     (t) =>
-      `- ${t.name}${t.role ? `, ${t.role}` : ', instructor'}. Teaches: ${t.teaches.join(', ')}.${(SHOW_BIOS ? bioEntries(t.bio) : [])
-        .map((b) => ` ${b.label}: ${b.value}.`)
+      `- ${t.name}${t.role ? `, ${t.role}` : ', instructor'}.${t.teaches.length ? ` Teaches: ${t.teaches.join(', ')}.` : ''}${(SHOW_BIOS ? bioEntries(t.bio) : [])
+        .map((b) => ` ${b.label}: ${b.value}${/[.!?\u201d]$/.test(b.value) ? '' : '.'}`)
         .join('')}`
   ).join('\n')
 
@@ -114,14 +117,13 @@ ${PRIVATE.map(offerLine).join('\n')}
 ## Classes
 ${CLASSES.map(
   (c) => `### ${c.name} (${c.level}, ${c.duration})
-${c.description}
-Who it is for: ${c.forWho}
+${c.description}${c.focus ? `\nFocus: ${c.focus.join(', ')}` : ''}${c.forWho ? `\nWho it is for: ${c.forWho}` : ''}
 More: ${url(`/classes/${c.slug}`)}`
 ).join('\n\n')}
 
 ## Frequently asked questions
 ${FAQS.filter((f) => f.answer)
-  .map((f) => `### ${f.question}\n${f.answer}`)
+  .map((f) => `### ${f.question}\n${plainAnswer(f.answer!)}`)
   .join('\n\n')}
 
 ## Team

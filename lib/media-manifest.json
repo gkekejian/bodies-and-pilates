@@ -1,9 +1,17 @@
 {
   "og": "/media/og/share.jpg",
   "photos": {
+    "altara-michelle-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
+    },
     "artistic-black-and-white-reformer-pose.jpg": {
       "height": 2040,
       "width": 1215
+    },
+    "bella-massey-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
     },
     "branded-matcha-cup-logo.jpg": {
       "height": 2048,
@@ -16,6 +24,10 @@
     "duet-two-clients-on-chair.jpg": {
       "height": 2048,
       "width": 1536
+    },
+    "enrika-navikaite-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
     },
     "entry-bench-patent-drawings.jpg": {
       "height": 2048,
@@ -36,6 +48,10 @@
     "group-class-plank-wide.jpg": {
       "height": 2048,
       "width": 1536
+    },
+    "hannah-pink-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
     },
     "instructor-cueing-class-with-mic.jpg": {
       "height": 1080,
@@ -65,9 +81,21 @@
       "height": 2048,
       "width": 1536
     },
+    "marlyn-ortiz-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
+    },
+    "mckinsey-shea-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
+    },
     "mermaid-stretch-on-reformer.jpg": {
       "height": 2048,
       "width": 1536
+    },
+    "naira-sarkian-instructor-portrait.jpg": {
+      "height": 574,
+      "width": 378
     },
     "naira-sarkian-standing-chair-back.jpg": {
       "height": 2048,
