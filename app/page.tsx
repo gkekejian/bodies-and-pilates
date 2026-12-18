@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CtaLink } from "@/components/ui/cta-link";
 import { MediaPhoto } from "@/components/ui/media";
 import { HeroVideo } from "@/components/ui/hero-video";
-import { PromoBanner } from "@/components/sections/promo-banner"; // Cyber Monday promo (remove after the sale)
 import { CardCarousel, TextCarousel } from "@/components/sections/card-carousel";
 import { InstagramIcon } from "@/components/layout/footer";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -97,9 +96,6 @@ const friends = present([
 export default function HomePage() {
   return (
     <>
-      {/* Cyber Monday promo (remove after the sale): the announcement bar above the header. */}
-      <PromoBanner />
-
       {/* Module 1. Hero: the owners' studio footage, complete and uncut, as a
           muted loop under a flat dark scrim, with the copy set on it. */}
       <section
