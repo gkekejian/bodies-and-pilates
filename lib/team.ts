@@ -6,8 +6,9 @@ import { MEDIA, type PhotoMedia } from "@/lib/media";
  * Owner. Substitute instructors are not part of the roster and are not shown.
  *
  * Bios are the four facts each instructor gave in that design: hometown,
- * certification, favorite exercise, fun fact. Text is verbatim from
- * meet-the-team-bios-cleaned-2026-12-14.md (spelling fixes only). Never add a
+ * certification, favorite exercise, fun fact. Text is verbatim from the
+ * owner's Website Copy (December 2026), Meet the Team page; the one spaced
+ * hyphen used as a dash (Naira's Mermaid line) is a comma, per house style. Never add a
  * specialty, a years count, a teaching style, or any other bio content that
  * the instructors did not supply.
  *
@@ -54,8 +55,8 @@ export const TEAM: Instructor[] = [
     photo: MEDIA.nairaPortrait ?? MEDIA.nairaThird ?? MEDIA.nairaMain,
     bio: {
       hometown: "Glendale, CA",
-      certification: "STOTT PILATES",
-      favoriteExercise: "Teaser! Requires so much strength and control. And mermaid, such a good stretch.",
+      certification: "STOTT Pilates",
+      favoriteExercise: "Teaser! Requires so much strength and control. And Mermaid, such a good stretch.",
       funFact:
         "I'm the owner! I opened Bodies and Pilates after falling in love with how much stronger Pilates made me feel. I wanted to build the kind of studio I couldn't find, with small classes and real, hands-on instruction.",
     },
@@ -69,9 +70,9 @@ export const TEAM: Instructor[] = [
     bio: {
       hometown: "Bronx, NY",
       certification: "Natural Pilates",
-      favoriteExercise: "Short spine, love the combination of stretch, control, and spinal mobility.",
+      favoriteExercise: "Short Spine, love the combination of stretch, control, and spinal mobility.",
       funFact:
-        "Performed in over 8 world tours, including for Madonna and Britney Spears. Currently the Director and choreographer for Bon Bon Burlesque in NY.",
+        "Performed in over 8 world tours, including for Madonna and Britney Spears. Currently the director and choreographer for Bon Bon Burlesque in NY.",
     },
   },
   {
@@ -83,9 +84,9 @@ export const TEAM: Instructor[] = [
     bio: {
       hometown: "Orange, CA",
       certification: "Long Beach Dance Conditioning",
-      favoriteExercise: "Long spine or swimming.",
+      favoriteExercise: "Long Spine or Swimming",
       funFact:
-        "I'm also a professional dancer! I love spending time in nature (phone free) and cozying up with a book for hours.",
+        "I'm also a professional dancer! I love spending time in nature (phone free) & cozying up with a book for hours.",
     },
   },
   {
@@ -97,7 +98,7 @@ export const TEAM: Instructor[] = [
     bio: {
       hometown: "Lithuania",
       certification: "Karen Lord Pilates",
-      favoriteExercise: "Everything glutes! Side lying, kick back series, lunges!",
+      favoriteExercise: "Everything glutes! Side lying, kick back series, lunges!!",
       funFact:
         "In my free time you can find me playing tennis, hiking, or taking a morning walk with a coffee and a croissant.",
     },
@@ -111,21 +112,21 @@ export const TEAM: Instructor[] = [
     bio: {
       hometown: "Putnam Valley, NY",
       certification: "Natural Pilates",
-      favoriteExercise: "Side lying series.",
+      favoriteExercise: "Side Lying Series",
       funFact: "Loves acting, traveling, hiking, and spending time with family and friends.",
     },
   },
   {
-    name: "Mckinsey Shea",
-    firstName: "Mckinsey",
+    name: "McKinsey Shea",
+    firstName: "McKinsey",
     role: null,
     teaches: [],
     photo: MEDIA.mckinseyPortrait,
     bio: {
       hometown: "Baton Rouge, LA",
       certification: "Club Pilates",
-      favoriteExercise: "Swan Dive.",
-      funFact: "I'm also a professional dancer, dabbling in film, and ambidextrous!",
+      favoriteExercise: "Swan Dive",
+      funFact: "I'm also a professional dancer, dabbling in film, and am ambidextrous!",
     },
   },
   {
@@ -137,7 +138,7 @@ export const TEAM: Instructor[] = [
     bio: {
       hometown: "Napier, New Zealand",
       certification: "Barre Body Training in Australia",
-      favoriteExercise: "Teaser.",
+      favoriteExercise: "Teaser",
       funFact: "I'm self taught in piano! I started learning on my iPad when I was 12.",
     },
   },

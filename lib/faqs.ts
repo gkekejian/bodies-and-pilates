@@ -5,182 +5,224 @@
  * of the schema until the owner supplies the text.
  */
 
-import { GROUP_CLASS_NAMES, listWithAnd } from "@/lib/classes";
+export const FAQ_CATEGORIES = [
+  "First-Time & Getting Started",
+  "Classes & Equipment",
+  "Policies & Studio Logistics",
+  "Memberships, Packs & Pricing",
+  "General Pilates",
+] as const;
+
+export type FaqCategory = (typeof FAQ_CATEGORIES)[number];
 
 export interface Faq {
   id: string;
+  category: FaqCategory;
   question: string;
-  /** Plain text; `**text**` marks bold, as the old site set it. */
+  /**
+   * Plain text. `**text**` marks bold, `*text*` italic, `[text](/path)` a link,
+   * and a blank line starts a new paragraph.
+   */
   answer: string | null;
   /** What the owner must provide when `answer` is null. */
   pending?: string;
 }
 
+/**
+ * The owner's FAQ copy, word for word, in her categories and order
+ * ("Bodies and Pilates_Website Copy_12/2026", FAQs). It replaces the old
+ * site's wording and the rebuild's earlier answers. The old "I just signed
+ * up, what do I need for my first class?" entry is folded into "What happens
+ * in my first class?" in that document and is no longer listed.
+ */
 export const FAQS: Faq[] = [
-  // The old site's FAQs page, in its order and its words (design-reference/old-site/faqs-top.png).
-  // Fact-sheet overrides: no-show $15 with no credit kept (the old page printed a dead fee and said a no-show keeps the
-  // credit), parking (owners' canonical sentence, 2026-11-13), arrive at least 10 minutes early (PR #9), no $25 member add-on (not on the locked
-  // menu). The late-arrival and age entries are the old site's, owner-confirmed as current policy. The pregnancy answer is
-  // the decided prenatal and postnatal policy (December 2026). Parking street list updated 2026-12-14.
+  // First-Time & Getting Started
   {
-    id: "signed-up",
-    question: "I just signed up, what do I need for my first class?",
+    id: "first-class",
+    category: "First-Time & Getting Started",
+    question: "What happens in my first class?",
     answer:
-      "Welcome! Please arrive at least 10 minutes prior to class starting to allow ample time to get settled. A waiver signature will be required upon arrival. Every class requires the use of grip socks. If you forget, we have grip socks available for purchase at the studio.",
-  },
-  {
-    id: "wear",
-    question: "What should I wear?",
-    answer:
-      "We recommend form fitting workout clothes that allow you to move freely. This helps instructors see and correct your form more easily. Loose clothing may hinder your exercise performance and cause potential dangers. Grip socks are required for safety and hygienic purposes.",
-  },
-  {
-    id: "parking",
-    question: "Where can I park?",
-    answer:
-      "A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.",
-  },
-  {
-    id: "cancellation",
-    question: "What is your cancellation policy?",
-    answer:
-      "Cancellations for classes must be made with a 12 hour notice of class start time. If you cancel within 12 hours of the scheduled class, you will be considered “Late cancel” and will forfeit that class with no additional charge. Absence to class without a cancellation will result in a $15 No Show fee.",
-  },
-  {
-    id: "late",
-    question: "If I am running late, will I still be able to join the class?",
-    answer:
-      "We ask that you try your best to be on time to prevent distractions, and to allow proper warm up time during the beginning of class. If you arrive **within 5 minutes of the start time**, you will be allowed to join the class. Unfortunately, anything past that will result in a “late cancel” and your class credit will be forfeited.",
-  },
-  {
-    id: "pregnant",
-    question: "Can I take a class while pregnant?",
-    answer:
-      "Congratulations! Prenatal and postnatal clients are welcome, and our classes are open to any experience level. Please check with your physician before joining. From the third trimester on, we recommend private sessions and our gentlest group classes.",
-  },
-  {
-    id: "age",
-    question: "Is there an age limit for classes?",
-    answer:
-      "Clients 16-17 years old must receive instructor approval prior to joining. The parent or guardian must sign the liability waiver on behalf of the client. Any clients under 16 years of age must be accompanied by a parent or guardian during the entirety of class.",
-  },
-  {
-    id: "pack-vs-membership",
-    question: "What is the difference between a class pack and an auto-renew membership?",
-    answer:
-      "Packages are a set number of classes to be used within three months. Once all classes are used up or expired, you will need to purchase more. Membership classes are to be used within the billing period, and new credits will automatically be applied during the next billing cycle. Memberships offer discounted rates on classes.",
-  },
-  {
-    id: "refunds",
-    question: "Do you offer refunds or transfers?",
-    answer:
-      "All sales are final. Classes are non-transferable and non-refundable.",
-  },
-  {
-    id: "rollover",
-    question: "Do auto-renew classes roll over?",
-    answer:
-      "Membership credits must be used within that billing cycle. Any unused credits will not rollover.",
-  },
-  // The rebuild's questions the old page did not have.
-  {
-    id: "what-is-reformer",
-    question: "What is reformer Pilates?",
-    answer:
-      "Strength and mobility training on a spring-loaded machine called the reformer. The springs add resistance to classic Pilates movements, building lean strength, flexibility, and control with low impact on your joints.",
+      "Arrive 10 minutes early to get settled, sign a waiver, meet your instructor, and get set up on your reformer. Every class is 50 minutes of work with a certified instructor guiding you through every move and checking your form. Grip socks are required and available for purchase at the front desk.",
   },
   {
     id: "experience",
+    category: "First-Time & Getting Started",
     question: "Do I need experience to take a class?",
     answer:
-      "Not at all. Pilates Classics is open to all levels and great for first-timers or anyone brushing up on the fundamentals, and your instructor coaches your form throughout. Most new clients start with the $25 first class.",
+      "Not at all. *Pilates Classics* is open to all levels and great for first-timers or anyone brushing up on the fundamentals. A lot of new community members start with our intro offer ($25 for your first class, or $105 for 1 week of unlimited classes) to get a feel for the studio.",
   },
   {
-    id: "how-often",
-    question: "How often should I do Pilates?",
+    id: "wear",
+    category: "First-Time & Getting Started",
+    question: "What should I wear?",
     answer:
-      "Twice a week fits most schedules, and our most popular plan is 8 classes a month for $170.",
+      "Wear comfortable, form-fitting workout clothes that let you move easily and help your instructor see your alignment. Grip socks are required for every class.",
   },
   {
-    id: "back-pain",
-    question: "Is Pilates good for back pain?",
+    id: "pregnant",
+    category: "First-Time & Getting Started",
+    question: "Can I take a class while pregnant?",
     answer:
-      "Many clients come for the core strength that supports the back. Tell your instructor about any injuries before class. For medical conditions, check with your doctor first.",
+      "Pilates can be a great fit during pregnancy, just check with your doctor first. We recommend starting with our Pilates Classics class. From the third trimester on, we ask that you stick to private sessions based on instructor discretion.",
   },
   {
-    id: "classpass",
-    question: "Do you take ClassPass?",
+    id: "age",
+    category: "First-Time & Getting Started",
+    question: "Is there an age limit for classes?",
     answer:
-      "Yes. If you love it, coming direct is the better deal: the One-Week Unlimited ($105), then a membership from $130 a month that you can pause anytime and cancel with 7 days' notice, no fees.",
+      "Clients ages 16 and 17 need instructor approval before joining, and a parent or guardian must sign the liability waiver on their behalf.",
   },
-  {
-    id: "pause-cancel",
-    question: "Can I pause or cancel my membership?",
-    answer: "Yes. Pause anytime. Cancel with 7 days' notice. No fees.",
-  },
-  {
-    id: "pack-expiry",
-    question: "Do class packs expire?",
-    answer: "Yes. Class packs expire 3 months after purchase.",
-  },
-  {
-    // Old-site Search Console showed "mat pilates near me" impressions. Answer
-    // honestly rather than chase mat terms the studio does not offer.
-    id: "mat",
-    question: "Do you offer mat Pilates?",
-    answer:
-      "Every group class at Bodies and Pilates is taught on the reformer, and Fusion Sculpt adds the stability chair. Mat Pilates uses your body weight on the floor; the reformer adds springs, so each exercise can be made more supportive or more challenging. New to the reformer? Start with Pilates Classics or the $25 first class, and tell your instructor it is your first time.",
-  },
-  {
-    id: "private",
-    question: "Do you offer private sessions?",
-    answer:
-      "Yes. 1:1 sessions are $100 for 55 minutes; duets are $70 per person. Good for beginners. Working around an injury? Get your doctor's OK, then tell your instructor before your session.",
-  },
-  {
-    id: "club-pilates",
-    question: "How is Bodies and Pilates different from Club Pilates?",
-    answer:
-      "We are an independent, woman-owned boutique studio with experienced instructors and no franchise script.",
-  },
-  {
-    id: "lagree",
-    question: "What is the difference between Lagree and reformer Pilates?",
-    answer:
-      "Lagree is a high-intensity method taught on its own machine. Class length and format vary by studio. Reformer Pilates is controlled strength, mobility, and flexibility work on the reformer, with more emphasis on form and posture. Both are low-impact. Pilates is the better starting point if you are new or want flexibility alongside strength.",
-  },
-  {
-    id: "men",
-    question: "Do men do Pilates?",
-    answer: "Absolutely. The reformer is strength training; it does not care about gender.",
-  },
-  {
-    id: "first-class",
-    question: "What happens in my first class?",
-    answer:
-      "Arrive at least 10 minutes early, meet your instructor, get set up on your reformer. Fifty minutes of guided, low-impact strength work with coaching on your form the whole time.",
-  },
+
+  // Classes & Equipment
   {
     id: "class-size",
+    category: "Classes & Equipment",
     question: "How many people are in a class?",
-    answer: "Never more than 7 people per class, so your instructor can coach your form the whole 50 minutes.",
+    answer:
+      "We cap every class at 7 people so your instructor can give everyone the attention required for a safe and effective workout.",
   },
   {
     id: "equipment",
+    category: "Classes & Equipment",
     question: "What equipment do you use?",
-    answer: "Every class runs on professional Merrithew reformers and stability chairs.",
+    answer:
+      "We train with Merrithew reformers and stability chairs, mats, light weights, stability balls, and Pilates rings.",
   },
   {
     id: "classes",
+    category: "Classes & Equipment",
     question: "What classes do you offer?",
     answer:
-      `Five 50-minute group classes: ${listWithAnd(GROUP_CLASS_NAMES)}. Plus private sessions ($100 for 55 minutes) and duets ($70 per person).`,
+      "All of our classes run for 50 minutes with a 7-person max, covering a range of training focuses: Pilates fundamentals, full-body signature flows, stretching, mat work, and more challenging athletic/strengthening sculpt classes.\n\nCheck out the [Classes & Experiences page](/classes) for full details on each format.",
+  },
+  {
+    id: "mat",
+    category: "Classes & Equipment",
+    question: "Do you offer mat Pilates?",
+    answer:
+      "Yes! Our mat classes focus on building strength, stability, and control using your own bodyweight and a variety of props.",
+  },
+  {
+    id: "private",
+    category: "Classes & Equipment",
+    question: "Do you offer private sessions?",
+    answer:
+      "Yes! Privates are perfect for anyone who is brand new, restricted/injured, or seeking super-tailored support. If you\u2019re working around an injury, get your doctor\u2019s OK before your session. 55-minute 1:1 privates are $100, and duets are $70 per person.",
+  },
+
+  // Policies & Studio Logistics
+  {
+    id: "cancellation",
+    category: "Policies & Studio Logistics",
+    question: "What is your cancellation policy?",
+    answer:
+      "Please cancel at least 12 hours before class starts. Canceling within 12 hours counts as a late cancellation and forfeits the class credit with no additional charge. Missing a class without canceling carries a $15 no-show fee.",
+  },
+  {
+    id: "late",
+    category: "Policies & Studio Logistics",
+    question: "If I am running late, will I still be able to join the class?",
+    answer:
+      "We ask that you do your best to arrive on time so everyone gets a proper warm-up without disruptions. If you\u2019re within 5 minutes of start time, you can jump in. After 5 minutes, it\u2019s treated as a late cancellation and your credit is forfeited.",
   },
   {
     id: "nearby",
+    category: "Policies & Studio Logistics",
     question: "Is the studio near Toluca Lake, Studio City, or Burbank?",
     answer:
-      "Yes. We are on Vineland Ave in North Hollywood, close to Toluca Lake, Valley Village, Studio City, and Burbank. A few retail parking spots are available in the Muse Apartments garage, first come. Most clients park on the street: metered street parking is available on Weddington St, Vineland Ave, and McCormick St.",
+      "Yes. Bodies and Pilates is located on Vineland Ave in North Hollywood, right near Toluca Lake, Valley Village, Studio City, and Burbank.",
+  },
+  {
+    id: "parking",
+    category: "Policies & Studio Logistics",
+    question: "Where can I park?",
+    answer:
+      "A few first-come retail spots are available in the Muse Apartments garage, and most clients use metered street parking on Weddington St and Vineland Ave.",
+  },
+
+  // Memberships, Packs & Pricing
+  {
+    id: "pack-vs-membership",
+    category: "Memberships, Packs & Pricing",
+    question: "What is the difference between a class pack and an auto-renew membership?",
+    answer:
+      "Class packs give you a set number of classes to use within three months of purchase. Memberships automatically renew each billing cycle with new credits and come with discounted class rates.",
+  },
+  {
+    id: "rollover",
+    category: "Memberships, Packs & Pricing",
+    question: "Do auto-renew classes roll over?",
+    answer: "Membership credits apply to that billing cycle and don\u2019t roll over into the next one.",
+  },
+  {
+    id: "pack-expiry",
+    category: "Memberships, Packs & Pricing",
+    question: "Do class packs expire?",
+    answer: "Yes, class packs expire three months after purchase.",
+  },
+  {
+    id: "how-often",
+    category: "Memberships, Packs & Pricing",
+    question: "How often should I do Pilates?",
+    answer:
+      "Target 1-2 sessions per week to build consistency, or 3-4 per week to see real change. Our most popular option is 8 classes/month for $170.",
+  },
+  {
+    id: "pause-cancel",
+    category: "Memberships, Packs & Pricing",
+    question: "Can I pause or cancel my membership?",
+    answer:
+      "Yes. You can pause anytime or cancel with 7 days\u2019 notice. Our recurring memberships don\u2019t require any commitment.",
+  },
+  {
+    id: "refunds",
+    category: "Memberships, Packs & Pricing",
+    question: "Do you offer refunds or transfers?",
+    answer: "All sales are final, and classes are non-refundable and non-transferable.",
+  },
+  {
+    id: "classpass",
+    category: "Memberships, Packs & Pricing",
+    question: "Do you take ClassPass?",
+    answer:
+      "Yes, we\u2019re on ClassPass. If you end up loving it, booking direct is a better value. Start with our intro offer ($105 for 1 week of unlimited classes) followed by memberships starting at $130/month with flexible pausing and 7-day cancellation.",
+  },
+
+  // General Pilates
+  {
+    id: "what-is-reformer",
+    category: "General Pilates",
+    question: "What is reformer Pilates?",
+    answer:
+      "Reformer Pilates is low-impact strength, flexibility, and mobility training on a spring-loaded reformer. The springs add resistance to classic Pilates movements, building strength, control, and alignment without straining joints.",
+  },
+  {
+    id: "lagree",
+    category: "General Pilates",
+    question: "What is the difference between Lagree and reformer Pilates?",
+    answer:
+      "Lagree is a separate method taught on its own machine. Reformer Pilates offers controlled strength, mobility, and flexibility work on the reformer, with more emphasis on form, precision, and posture. Lagree and Bodies and Pilates workouts are both low-impact and high-intensity. Pilates is ideal if you want flexibility, balance, and alignment alongside strength.",
+  },
+  {
+    id: "club-pilates",
+    category: "General Pilates",
+    question: "How is Bodies and Pilates different from Club Pilates?",
+    answer:
+      "Bodies and Pilates is an independent, woman-owned boutique Pilates studio in North Hollywood with experienced instructors, 7-person caps, and no franchise playbook.",
+  },
+  {
+    id: "back-pain",
+    category: "General Pilates",
+    question: "Is Pilates good for back pain?",
+    answer:
+      "A lot of clients come in to build the deep core and postural strength that supports their back. Always tell your instructor about any injuries before class, and check with your doctor if you have any medical conditions.",
+  },
+  {
+    id: "men",
+    category: "General Pilates",
+    question: "Do men do Pilates?",
+    answer:
+      "Definitely. Anyone can benefit from strength, mobility, and control, and everyone\u2019s welcome on the equipment.",
   },
 ];
 
@@ -193,8 +235,13 @@ export const faqById = (id: string) => {
 /** The three questions used by the FAQ teasers on Home and /intro-offer. */
 export const TEASER_FAQ_IDS = ["experience", "first-class", "parking"] as const;
 
-/** An answer without its bold markers, for schema and other plain-text uses. */
-export const plainAnswer = (answer: string) => answer.replace(/\*\*(.+?)\*\*/g, "$1");
+/** An answer without its markup, for schema and other plain-text uses. */
+export const plainAnswer = (answer: string) =>
+  answer
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\*(.+?)\*/g, "$1")
+    .replace(/\[(.+?)\]\((.+?)\)/g, "$1")
+    .replace(/\n\n/g, " ");
 
 export function faqPageSchema() {
   return {

@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { STOCK } from "@/lib/media";
 
 export const metadata = pageMetadata({
-  title: "Reformer Pilates Prices in North Hollywood",
+  title: "Pilates Memberships, Class Packs & Intro Offers | Bodies and Pilates",
   description:
     "Reformer Pilates prices in North Hollywood: $25 first class, $36 single, packs from $160, memberships from $130/month. Pause anytime.",
   path: "/pricing",
@@ -77,7 +77,7 @@ export default function PricingPage() {
 
       <PageHero
         display="Pricing"
-        title="Classes of seven or fewer on Merrithew reformers, starting with a $25 first class"
+        title="Flexible options for every routine, goal, and budget. No commitment required."
         banner={STOCK.groupSideBend}
         focus="object-[50%_62%]"
         action={
@@ -124,18 +124,18 @@ export default function PricingPage() {
             for the policies, and every price in one table for people and
             for search and AI engines. */}
         <section aria-labelledby="price-table-heading" className={`${container} mt-20 sm:mt-24`}>
-          <GroupHeading id="price-table-heading">All Prices</GroupHeading>
+          <GroupHeading id="price-table-heading">Pricing Breakdown</GroupHeading>
           <p className="mt-5 max-w-xl font-poppins text-base font-light leading-[1.7] text-theme-dark">
-            New to the studio?{" "}
+            New here?{" "}
             <Link href="/intro-offer" className="underline underline-offset-4 hover:text-theme-brown">
-              Start with the $25 first class
+              Start with the $105 unlimited intro week
             </Link>
-            . You can still take the $105 intro week after it.
+            , or try a single class for $25. (The intro week will be waiting if you want more!)
           </p>
           <p className="mt-2 font-poppins text-base font-light leading-[1.7] text-theme-dark">
-            Questions about cancelling, pack expiry or pausing a membership?{" "}
+            Questions about canceling, pack expiration, or pausing?{" "}
             <Link href="/faq" className="underline underline-offset-4 hover:text-theme-brown">
-              Our FAQs have the answers
+              Our FAQs have you covered
             </Link>
             .
           </p>

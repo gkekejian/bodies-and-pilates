@@ -129,7 +129,7 @@ export const MEDIA = {
   hannahPortrait: photo("hannah-pink-instructor-portrait.jpg", "Hannah Pink, instructor at Bodies and Pilates in North Hollywood"),
   enrikaPortrait: photo("enrika-navikaite-instructor-portrait.jpg", "Enrika Navikaite, instructor at Bodies and Pilates in North Hollywood"),
   altaraPortrait: photo("altara-michelle-instructor-portrait.jpg", "Altara Michelle, instructor at Bodies and Pilates in North Hollywood"),
-  mckinseyPortrait: photo("mckinsey-shea-instructor-portrait.jpg", "Mckinsey Shea, instructor at Bodies and Pilates in North Hollywood"),
+  mckinseyPortrait: photo("mckinsey-shea-instructor-portrait.jpg", "McKinsey Shea, instructor at Bodies and Pilates in North Hollywood"),
   bellaPortrait: photo("bella-massey-instructor-portrait.jpg", "Bella Massey, instructor at Bodies and Pilates in North Hollywood"),
 } as const;
 

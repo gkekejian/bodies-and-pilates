@@ -188,3 +188,82 @@ export const classBySlug = (slug: ClassSlug) => {
   if (!c) throw new Error(`Unknown class: ${slug}`);
   return c;
 };
+
+/**
+ * The six class cards on Home (Module 4) and Classes & Experiences (Module 3),
+ * verbatim from the owner's "Bodies and Pilates_Website Copy_12/2026". The
+ * card names follow that document, so Fusion Sculpt reads "(Reformer + Chair)"
+ * here while CLASSES above keeps the Mindbody square brackets for the detail
+ * page and schedule.
+ *
+ * Mat Work / Off the Reformer is not bookable in Mindbody yet and has no
+ * detail page, so `slug` is null: its cards link to /classes#mat-work and the
+ * page's general booking buttons, never to a made-up Mindbody link.
+ */
+export interface ExperienceClass {
+  /** Anchor id on /classes. */
+  id: string;
+  /** The class's detail page slug, or null when it has none (Mat Work). */
+  slug: ClassSlug | null;
+  name: string;
+  focus: string;
+  level: string;
+  description: string;
+}
+
+export const EXPERIENCE_CLASSES: ExperienceClass[] = [
+  {
+    id: "pilates-classics",
+    slug: "pilates-classics",
+    name: "Pilates Classics",
+    focus: "Fundamentals",
+    level: "All",
+    description:
+      "Just starting out, working with limitations, or brushing up on the basics? Master the essentials, gain confidence on the equipment, and build a strong foundation in proper movement, technique, and alignment.",
+  },
+  {
+    id: "fusion-sculpt",
+    slug: "fusion-sculpt",
+    name: "Fusion Sculpt (Reformer + Chair)",
+    focus: "Balance | Control | Strength | Endurance",
+    level: "4.5/5",
+    description:
+      "This dynamic reformer and stability chair class challenges your coordination, awareness, and total-body control as you transition between apparatuses during a thoughtfully layered flow.",
+  },
+  {
+    id: "bp-signature-flow",
+    slug: "bp-signature-flow",
+    name: "BP Signature Flow",
+    focus: "Strength | Endurance | Mobility | Stability",
+    level: "4/5",
+    description:
+      "Classic for a reason. Our signature high-intensity, full-body class blends core Pilates principles with fresh, intentional sequencing to elevate your overall fitness and leave you feeling strong, lengthened, and energized.",
+  },
+  {
+    id: "athletic-sculpt",
+    slug: "athletic-sculpt",
+    name: "Athletic Sculpt",
+    focus: "Strength | Sculpt | Tone",
+    level: "5/5",
+    description:
+      "Turn up the intensity with heavier springs, quicker transitions, and more reps to target and fatigue each muscle group. Amplify progress with lots of layers and props to strengthen, sculpt, and tone the entire body.",
+  },
+  {
+    id: "stretch-and-restore",
+    slug: "stretch-and-restore",
+    name: "Stretch & Restore",
+    focus: "Flexibility | Mobility | Posture",
+    level: "2.5/5",
+    description:
+      "This class prioritizes fluid movement and functional mobility through strength and control. Reset with an active stretching session where you hold, press, and work through positions that keep your muscles engaged. Move into full ranges of motion and leave feeling looser, taller, and re-energized.",
+  },
+  {
+    id: "mat-work",
+    slug: null,
+    name: "Mat Work / Off the Reformer",
+    focus: "Strength | Stability | Control",
+    level: "All",
+    description:
+      "Keep things simple (yet seriously effective) using your body weight and props on the mat. This challenging, full-body workout emphasizes form and precision, the perfect companion to your reformer routine.",
+  },
+];

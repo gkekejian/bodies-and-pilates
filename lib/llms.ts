@@ -1,5 +1,5 @@
 import { CLASSES, GROUP_CLASS_NAMES, classBySlug } from '@/lib/classes'
-import { FAQS } from '@/lib/faqs'
+import { FAQS, plainAnswer } from '@/lib/faqs'
 import { COMMIT, FLEX, POLICY, PRIVATE, TRY, offerHref, type Offer } from '@/lib/pricing'
 import { TEAM, SHOW_BIOS, bioEntries } from '@/lib/team'
 import { SERVICE_AREAS } from '@/lib/areas'
@@ -53,7 +53,9 @@ const facts = [
 const pages = [
   `- [Intro offer](${url('/intro-offer')}): $25 first class or the $105 One-Week Unlimited for first-timers`,
   `- [Pricing](${url('/pricing')}): every class pack, membership, and private session price with booking links`,
-  `- [Classes](${url('/classes')}): ${[...GROUP_CLASS_NAMES, classBySlug('private').name].slice(0, -1).join(', ')}, and ${classBySlug('private').name} formats`,
+  `- [Our Philosophy](${url('/our-philosophy')}): the studio's roots and method`,
+  `- [Meet the Team](${url('/meet-the-team')}): the seven instructors and their bios`,
+  `- [Classes & Experiences](${url('/classes')}): ${[...GROUP_CLASS_NAMES, classBySlug('private').name].slice(0, -1).join(', ')}, and ${classBySlug('private').name} formats`,
   `- [Schedule](${url('/schedule')}): live class timetable`,
   `- [FAQ](${url('/faq')}): pricing, what to wear, parking, policies, Lagree vs Pilates`,
   `- [Contact](${url('/contact')}): phone, text, email, map`,
@@ -121,7 +123,7 @@ More: ${url(`/classes/${c.slug}`)}`
 
 ## Frequently asked questions
 ${FAQS.filter((f) => f.answer)
-  .map((f) => `### ${f.question}\n${f.answer}`)
+  .map((f) => `### ${f.question}\n${plainAnswer(f.answer!)}`)
   .join('\n\n')}
 
 ## Team

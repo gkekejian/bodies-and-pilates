@@ -74,6 +74,8 @@ export function PageHero({
   media,
   action,
   focus,
+  titleAbove,
+  subtitle,
 }: {
   eyebrow?: string;
   display?: string;
@@ -90,6 +92,10 @@ export function PageHero({
   action?: React.ReactNode;
   /** object-position for the banner photo crop. */
   focus?: string;
+  /** With `display`: set the small-caps H1 above the oversized word, as an eyebrow. */
+  titleAbove?: boolean;
+  /** One line set on the banner under the H1. */
+  subtitle?: React.ReactNode;
 }) {
   return (
     <>
@@ -120,7 +126,14 @@ export function PageHero({
         )}
         <div className="banner-text mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           {eyebrow && !display && <p className="smallcaps mb-3 text-[15px] text-white">{eyebrow}</p>}
-          {display ? (
+          {display && titleAbove ? (
+            <>
+              <h1 className="smallcaps mb-3 text-[15px] text-white sm:text-base">{title}</h1>
+              <p aria-hidden="true" className="font-serif text-6xl font-semibold leading-[1] tracking-[-0.015em] sm:text-7xl lg:text-[5.25rem]">
+                {display}
+              </p>
+            </>
+          ) : display ? (
             <>
               <p aria-hidden="true" className="font-serif text-6xl font-semibold leading-[1] tracking-[-0.015em] sm:text-7xl lg:text-[5.25rem]">
                 {display}
@@ -130,6 +143,7 @@ export function PageHero({
           ) : (
             <h1 className="font-serif text-5xl font-semibold leading-[1.05] tracking-[-0.015em] sm:text-6xl lg:text-7xl">{title}</h1>
           )}
+          {subtitle && <p className="mx-auto mt-5 max-w-2xl font-serif text-2xl font-light leading-snug text-white sm:text-[1.75rem]">{subtitle}</p>}
           {action && <div className="mt-6 flex justify-center">{action}</div>}
         </div>
       </section>

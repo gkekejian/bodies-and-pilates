@@ -3,21 +3,24 @@ import { CtaLink } from "@/components/ui/cta-link";
 import { MediaPhoto } from "@/components/ui/media";
 import { HeroVideo } from "@/components/ui/hero-video";
 import { PromoBanner } from "@/components/sections/promo-banner"; // Cyber Monday promo (remove after the sale)
-import { ClassCarousel } from "@/components/sections/class-carousel";
-import { CLASS_CARD_PHOTO } from "@/components/sections/class-media";
+import { CardCarousel, TextCarousel } from "@/components/sections/card-carousel";
 import { InstagramIcon } from "@/components/layout/footer";
 import { Testimonials } from "@/components/sections/testimonials";
+import { BleedSplit } from "@/components/sections/bleed-split";
 import { pageMetadata } from "@/lib/metadata";
-import { HERO_VIDEO, MEDIA, STOCK, present, type PhotoMedia } from "@/lib/media";
-import { CLASS_LINEUP } from "@/lib/classes";
-import { priceOf } from "@/lib/pricing";
-import { EMAIL, INSTAGRAM, PHONE } from "@/lib/site";
+import { HERO_VIDEO, MEDIA, present, type PhotoMedia } from "@/lib/media";
+import { EXPERIENCE_CLASSES } from "@/lib/classes";
+import { HOME_PAGE_TESTIMONIALS } from "@/lib/testimonials";
+import { INSTAGRAM } from "@/lib/site";
 
+/**
+ * Home, rebuilt from the owner's "Bodies and Pilates_Website Copy_12/2026"
+ * (Modules 1 to 11). All copy is hers, word for word; the only edit is house
+ * style (no em dashes). Every photo is the studio's own and none repeats on
+ * this page.
+ */
 export const metadata = pageMetadata({
-  // Search Console, 28 days to October 28, 2026: the homepage took 49 clicks
-  // from 1,089 impressions (4.5%), and "pilates north hollywood" ranks 2.7.
-  // The title leads with that query and the two hooks.
-  title: "Pilates in North Hollywood: Max 7 Per Class, $25 First Class",
+  title: "Bodies and Pilates | Boutique Reformer Pilates in North Hollywood",
   description:
     "Every class is capped at 7 people on Merrithew reformers. A small-group Pilates studio in North Hollywood, rated 4.9 on ClassPass. Your first class is $25.",
   path: "/",
@@ -28,25 +31,58 @@ const wrap = "mx-auto w-full max-w-[1240px] px-5 sm:px-8";
 const h2 = "font-serif text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.02em] sm:text-6xl lg:text-[4.5rem]";
 const h3 = "font-serif text-[2.25rem] font-semibold leading-[1] tracking-[-0.015em] lg:text-[2.75rem]";
 const body = "font-sans text-[17px] leading-[1.65] sm:text-lg";
-const inlineLink = "font-medium underline decoration-2 underline-offset-4 hover:decoration-1";
 
-// The Private card shows a frame from the private-session clip on
-// /classes/private; the Duet card takes that page's duet photo.
-const privatePoster: PhotoMedia | null = MEDIA.privateKneelingAssist
-  ? {
-      kind: "photo",
-      file: "private-hands-on-assist-kneeling.jpg",
-      src: MEDIA.privateKneelingAssist.poster,
-      alt: "Instructor's hands-on assist during a private reformer session at Bodies and Pilates in North Hollywood",
-      width: MEDIA.privateKneelingAssist.width,
-      height: MEDIA.privateKneelingAssist.height,
-    }
-  : null;
-const classPhotos: Record<string, PhotoMedia | null> = {
-  ...CLASS_CARD_PHOTO,
-  private: privatePoster,
-  duet: MEDIA.duetOnChair,
+/** Module 4 card photos, keyed by EXPERIENCE_CLASSES id. Mat Work has no mat photo yet (see the report). */
+const CARD_PHOTO: Record<string, PhotoMedia | null> = {
+  "pilates-classics": MEDIA.classPlankWide,
+  "fusion-sculpt": MEDIA.studioLogoWallChair,
+  "bp-signature-flow": MEDIA.classKneelingLegPress,
+  "athletic-sculpt": MEDIA.classPlankRow,
+  "stretch-and-restore": MEDIA.mermaidStretch,
+  "mat-work": MEDIA.supineBridge,
 };
+
+const BENEFITS = ["Strength", "Sculpt", "Tone", "Control", "Flexibility", "Mobility", "Alignment", "Balance", "Injury Prevention"];
+
+const COMMUNITY = [
+  "Runners",
+  "Athletes",
+  "Complete Beginners",
+  "Lifters",
+  "Yogis",
+  "Active Seniors",
+  "Dancers",
+  "Experienced Practitioners",
+  "Pregnant/Postpartum Mothers",
+  "Casual Gymgoers",
+  "Desk Workers",
+  "Everyone in Between",
+];
+
+const SPACE = [
+  "A tranquil, airy environment to help you connect to your body, mind, and breath.",
+  "Industry-leading Merrithew reformers, Stability chairs, and a wide range of props.",
+  "Located in North Hollywood near Toluca Lake, Studio City, Burbank, Valley Village, and Van Nuys.",
+  "Accessible to anyone who wants to practice Pilates in the Valley.",
+];
+
+/** A run of words split by thin rules, as the copy sets them ("Strength | Sculpt | Tone"). */
+function PipeList({ items, className }: { items: string[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${className ?? ""}`}>
+      {items.map((item, i) => (
+        <li key={item} className="flex items-center gap-x-3 whitespace-nowrap">
+          {item}
+          {i < items.length - 1 && (
+            <span aria-hidden="true" className="opacity-50">
+              |
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 // Let's Be Friends: real studio photos, each linking to the account.
 const friends = present([
@@ -58,228 +94,275 @@ const friends = present([
   MEDIA.artisticPose,
 ]);
 
-/**
- * Text on one side, a photograph running to the edge of the screen on the
- * other. Stacks on phones, picture first.
- */
-function BleedSplit({
-  side,
-  media,
-  imgClassName,
-  className,
-  children,
-}: {
-  side: "left" | "right";
-  media: PhotoMedia | null;
-  imgClassName?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`relative lg:min-h-[44rem] ${className ?? ""}`}>
-      <MediaPhoto
-        media={media}
-        aspectClassName="aspect-[4/3] lg:aspect-auto"
-        className={`lg:absolute lg:inset-y-0 lg:w-1/2 ${side === "left" ? "lg:left-0" : "lg:right-0"}`}
-        imgClassName={imgClassName}
-        sizes="(max-width: 1024px) 100vw, 50vw"
-      />
-      <div className={`${wrap} flex py-20 sm:py-24 lg:min-h-[44rem] lg:items-center lg:py-28 ${side === "left" ? "lg:justify-end" : ""}`}>
-        <div className="lg:w-[calc(50%-4rem)]">{children}</div>
-      </div>
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <>
       {/* Cyber Monday promo (remove after the sale): the announcement bar above the header. */}
       <PromoBanner />
 
-      {/* A1. Hero: the owners' studio footage, complete and uncut, as a muted
-          loop under a flat dark scrim. The poster is the first paint. On portrait
-          screens the hero is capped at min(80svh, 28rem) so the 16:9 cover crop
-          shows about half the frame's width instead of a third. */}
+      {/* Module 1. Hero: the owners' studio footage, complete and uncut, as a
+          muted loop under a flat dark scrim, with the copy set on it. */}
       <section
         data-hero
-        className="relative isolate -mt-[var(--header-h)] flex min-h-[40rem] items-end overflow-hidden bg-theme-dark text-white sm:min-h-[46rem] lg:min-h-[max(46rem,92vh)] portrait:min-h-[min(80svh,28rem)] sm:portrait:min-h-[min(80svh,40rem)] lg:portrait:min-h-[min(80svh,46rem)]"
+        className="relative isolate -mt-[var(--header-h)] flex min-h-[40rem] items-end overflow-hidden bg-theme-dark text-white sm:min-h-[46rem] lg:min-h-[max(46rem,92vh)] portrait:min-h-[min(80svh,32rem)] sm:portrait:min-h-[min(80svh,40rem)] lg:portrait:min-h-[min(80svh,46rem)]"
       >
         <HeroVideo poster={HERO_VIDEO.poster} sources={HERO_VIDEO.sources} />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-theme-dark/45" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-theme-dark/50" />
         <div className={`${wrap} banner-text pb-24 pt-[calc(var(--header-h)+5rem)] sm:pb-20 portrait:pb-14 portrait:pt-[calc(var(--header-h)+2rem)]`}>
-          <p className="max-w-[12ch] font-serif text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.025em] sm:max-w-none sm:text-7xl lg:text-[6.5rem]">
-            Real Pilates for every body.
+          <h1 className="max-w-[16ch] font-serif text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.025em] sm:text-7xl lg:text-[6rem]">
+            Real Pilates. Real People. Real Progress.
+          </h1>
+          <p className="mt-6 max-w-[44rem] font-sans text-lg font-medium leading-[1.55] sm:text-xl">
+            Intentional, form-first Pilates in North Hollywood featuring small classes and private sessions using the
+            reformer, Stability chair, mat, and more.
           </p>
-          <h1 className="mt-6 font-sans text-lg font-medium sm:text-xl">Reformer Pilates in North Hollywood</h1>
           <div className="mt-9 flex flex-wrap gap-3">
-            <CtaLink href="/schedule" variant="fill-cream">
-              Book a Session
+            <CtaLink href="/intro-offer" variant="fill-cream">
+              Claim Intro Offer
             </CtaLink>
-            <CtaLink href="/pricing" variant="fill-dark">
-              View Pricing
+            <CtaLink href="/schedule" variant="fill-dark">
+              View Schedule
             </CtaLink>
           </div>
         </div>
       </section>
 
-      {/* A2. Welcome band: the owners' facts, tightened (October 29, 2026). */}
-      <section aria-label="Welcome" className="bg-theme-dark text-theme-cream">
+      {/* Module 2. Elevator pitch: full-width text. */}
+      <section aria-labelledby="pitch-heading" className="bg-theme-dark text-theme-cream">
         <div className={`${wrap} py-24 sm:py-32`}>
-          <p className="max-w-[58rem] font-serif text-[1.375rem] font-light leading-[1.45] sm:text-[1.75rem]">
-            Bodies and Pilates is a boutique reformer Pilates studio in North Hollywood, and we keep the work personal. Classes
-            are capped at seven people on professional Merrithew reformers and stability chairs. Your instructor knows
-            your name, your goals, and when to push you.
+          <h2 id="pitch-heading" className={`${h2} max-w-[18ch]`}>
+            Classical Pilates Techniques, Made Modern
+          </h2>
+          <p className="mt-8 max-w-[58rem] font-serif text-[1.375rem] font-light leading-[1.45] sm:text-[1.75rem]">
+            Our workouts blend time-tested principles, contemporary movements, and hands-on guidance for results you can
+            see and feel.
           </p>
-          <p className="mt-12 font-serif text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.015em] sm:mt-16 sm:text-[2.25rem] lg:text-right">
-            Small classes. Real instruction. Results you can feel.
+          <PipeList items={BENEFITS} className="mt-10 font-accent text-lg text-theme-sand sm:text-xl" />
+          <p className={`${body} mt-10 max-w-[44rem]`}>
+            Come as you are. All bodies, experience levels, and fitness goals are welcome in our North Hollywood Pilates
+            studio.
           </p>
+          <div className="mt-10">
+            <CtaLink href="/our-philosophy" variant="fill-cream">
+              Learn More
+            </CtaLink>
+          </div>
         </div>
       </section>
 
-      {/* A3. Services: three columns on one cream field, as on the Focus Pilates
-          reference (owner request, October 29, 2026). Each: photo, heading, one or
-          two sentences, one button. Stacked on phones. */}
-      <section aria-label="Services" className="bg-theme-cream text-theme-dark">
-        <div className={`${wrap} grid gap-16 py-24 sm:py-32 md:grid-cols-3 md:gap-8 lg:gap-12`}>
-          <article aria-labelledby="group-classes-heading" className="flex flex-col">
-            <MediaPhoto
-              media={MEDIA.classInSession}
-              aspectClassName="aspect-[4/3]"
-              sizes="(max-width: 768px) 100vw, 400px"
-            />
-            <h2 id="group-classes-heading" className={`${h3} mt-8`}>
-              Group Classes
-            </h2>
-            <p className={`${body} mt-4`}>
-              Every group class is capped at seven people on professional Merrithew reformers, so your instructor sees every
-              rep. New here?{" "}
-              <Link href="/intro-offer" className={inlineLink}>
-                Start with a {priceOf("first-class")} first class
-              </Link>
-              .
-            </p>
-            <div className="mt-auto pt-8">
-              <CtaLink href="/schedule" variant="fill-dark">
-                Book Now
-              </CtaLink>
-            </div>
-          </article>
+      {/* Module 3. Offerings: three columns with images. */}
+      <section aria-labelledby="services-heading" className="bg-theme-cream text-theme-dark">
+        <div className={`${wrap} py-24 sm:py-32`}>
+          <h2 id="services-heading" className={h2}>
+            Our Services
+          </h2>
+          <div className="mt-14 grid gap-16 md:grid-cols-3 md:gap-8 lg:gap-12">
+            <article aria-labelledby="group-classes-heading" className="flex flex-col">
+              <MediaPhoto media={MEDIA.classInSession} aspectClassName="aspect-[4/3]" sizes="(max-width: 768px) 100vw, 400px" />
+              <h3 id="group-classes-heading" className={`${h3} mt-8`}>
+                Small Group Reformer &amp; Mat Classes
+              </h3>
+              <p className={`${body} mt-4`}>
+                Instructors guide up to 7 people through intentionally programmed, high-intensity/low-impact workouts.
+                Flexible membership options, no commitment required.
+              </p>
+              <div className="mt-auto pt-8">
+                <CtaLink href="/schedule" variant="fill-dark">
+                  Book Now
+                </CtaLink>
+              </div>
+            </article>
 
-          <article aria-labelledby="private-training-heading" className="flex flex-col">
-            <MediaPhoto
-              media={MEDIA.handsOnCorrection}
-              aspectClassName="aspect-[4/3]"
-              imgClassName="object-[70%_50%]"
-              sizes="(max-width: 768px) 100vw, 400px"
-            />
-            <h2 id="private-training-heading" className={`${h3} mt-8`}>
-              Private Training
-            </h2>
-            <p className={`${body} mt-4`}>
-              One instructor and a plan built around your body and your goals. Fifty-five minutes for{" "}
-              {priceOf("private")}; duets are {priceOf("duet")} per person.
-            </p>
-            <div className="mt-auto pt-8">
-              <CtaLink href="/schedule" variant="fill-dark">
-                Book a Private Session
-              </CtaLink>
-            </div>
-          </article>
+            <article aria-labelledby="private-sessions-heading" className="flex flex-col">
+              <MediaPhoto
+                media={MEDIA.handsOnCorrection}
+                aspectClassName="aspect-[4/3]"
+                imgClassName="object-[70%_50%]"
+                sizes="(max-width: 768px) 100vw, 400px"
+              />
+              <h3 id="private-sessions-heading" className={`${h3} mt-8`}>
+                Private Sessions
+              </h3>
+              <p className={`${body} mt-4`}>
+                Working with an injury or restriction, have specific goals, or just want the studio to yourself? Enjoy a
+                one-on-one class built around your body.
+              </p>
+              <div className="mt-auto pt-8">
+                <CtaLink href="/classes#private-duets" variant="fill-dark">
+                  Learn More
+                </CtaLink>
+              </div>
+            </article>
 
-          {/* Studio Rentals: the owner's Home copy (Website Copy, December 2026) plus the
-              decided rentals line (2026-12-14). Terms are quoted per request. */}
-          <article aria-labelledby="studio-rental-heading" className="flex flex-col">
-            <MediaPhoto
-              media={MEDIA.studioEmptyRoom}
-              aspectClassName="aspect-[4/3]"
-              imgClassName="object-[50%_60%]"
-              sizes="(max-width: 768px) 100vw, 400px"
-            />
-            <h2 id="studio-rental-heading" className={`${h3} mt-8`}>
-              Studio Rentals
-            </h2>
-            <p className={`${body} mt-4`}>
-              Celebrate your next birthday, bachelorette, or special event with us. The guest list, playlist, and
-              intensity level are all up to you.
-            </p>
-            <p className={`${body} mt-3`}>
-              Rentals start at $250 and include an instructor; terms are quoted per request.
-            </p>
-            <p className={`${body} mt-3`}>
-              Or call{" "}
-              <a href={PHONE.tel} className={inlineLink}>
-                {PHONE.display}
-              </a>
-            </p>
-            <div className="mt-auto pt-8">
-              <CtaLink href={`mailto:${EMAIL}?subject=${encodeURIComponent("Studio rental")}`} variant="fill-dark">
-                Email us about your date
-              </CtaLink>
-            </div>
-          </article>
+            <article aria-labelledby="studio-rental-heading" className="flex flex-col">
+              <MediaPhoto
+                media={MEDIA.studioEmptyRoom}
+                aspectClassName="aspect-[4/3]"
+                imgClassName="object-[50%_60%]"
+                sizes="(max-width: 768px) 100vw, 400px"
+              />
+              <h3 id="studio-rental-heading" className={`${h3} mt-8`}>
+                Studio Rentals
+              </h3>
+              <p className={`${body} mt-4`}>
+                Celebrate your next birthday, bachelorette, or special event with us. The guest list, playlist, and
+                intensity level are all up to you.
+              </p>
+              <div className="mt-auto pt-8">
+                <CtaLink href="/contact" variant="fill-dark">
+                  Plan Your Event
+                </CtaLink>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      {/* A4. The Classes: all seven in one sideways row. */}
-      <section aria-labelledby="the-classes-heading" className="overflow-hidden bg-theme-cream text-theme-dark">
+      {/* Module 4. Classes: carousel cards with images. Each card opens that
+          class on Classes & Experiences; Mat Work has no Mindbody booking yet. */}
+      <section aria-labelledby="classes-heading" className="overflow-hidden bg-theme-white text-theme-dark">
         <div className={`${wrap} py-24 sm:py-32 lg:py-40`}>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 id="the-classes-heading" className={`${h2} lg:col-span-6`}>
-              The Classes
+            <h2 id="classes-heading" className={`${h2} lg:col-span-6`}>
+              Dynamic Classes for All
             </h2>
             <p className={`${body} lg:col-span-5 lg:col-start-8`}>
-              Seven ways in. Group classes are 50 minutes and capped at seven people. Privates and duets are 55 minutes, built around you.
+              Classes incorporate a range of equipment and exercises to meet where you&rsquo;re at and give you what you
+              need.
             </p>
           </div>
           <div className="mt-12">
-            <ClassCarousel items={CLASS_LINEUP} photos={classPhotos} />
+            <CardCarousel label="classes">
+              {EXPERIENCE_CLASSES.map((c) => (
+                <Link
+                  key={c.id}
+                  href={`/classes#${c.id}`}
+                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-dark focus-visible:ring-offset-4"
+                >
+                  <div className="overflow-hidden">
+                    <MediaPhoto
+                      media={CARD_PHOTO[c.id] ?? null}
+                      aspectClassName="aspect-[4/5]"
+                      className="transition-transform duration-700 group-hover:scale-[1.03]"
+                      sizes="(max-width: 640px) 78vw, (max-width: 1024px) 44vw, 380px"
+                    />
+                  </div>
+                  <h3 className="mt-5 font-serif text-[1.75rem] font-semibold leading-tight tracking-[-0.01em] text-theme-dark group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                    {c.name}
+                  </h3>
+                </Link>
+              ))}
+            </CardCarousel>
+          </div>
+          <div className="mt-12">
+            <CtaLink href="/classes" variant="fill-dark">
+              Explore Classes
+            </CtaLink>
           </div>
         </div>
       </section>
 
-      {/* A5. The Space: the owners' copy (October 29, 2026), verbatim, beside the
-          widest view of the room. */}
-      <section aria-labelledby="space-heading" className="bg-theme-white text-theme-dark">
-        <div className={`${wrap} grid gap-12 py-24 sm:py-32 lg:grid-cols-12 lg:items-center lg:py-40`}>
-          <MediaPhoto
-            media={MEDIA.studioBrightRows}
-            aspectClassName="aspect-[4/3] lg:aspect-[5/4]"
-            className="-mx-5 sm:mx-0 lg:col-span-7"
-            imgClassName="object-[50%_62%]"
-            sizes="(max-width: 1024px) 100vw, 720px"
-          />
-          <div className="lg:col-span-5">
-            <h2 id="space-heading" className={h2}>
-              The Space
-            </h2>
-            <p className={`${body} mt-6`}>
-              At Bodies and Pilates, we pride ourselves in providing a luxurious, tranquil environment combined with
-              cutting-edge fitness. Our boutique studio is equipped with state-of-the-art equipment, while our small
-              class sizes allow for personalized attention and guidance throughout your workout.
-            </p>
+      {/* Module 5. Intro offer highlight: two pricing cards, centered. Prices
+          are the owner's copy and match lib/pricing.ts (frozen). */}
+      <section aria-labelledby="intro-offers-heading" className="bg-theme-tan text-theme-ink">
+        <div className={`${wrap} py-24 text-center sm:py-32`}>
+          <h2 id="intro-offers-heading" className={`${h2} text-theme-dark`}>
+            Intro Offers
+          </h2>
+          <div className="mx-auto mt-14 grid max-w-[52rem] gap-6 sm:grid-cols-2">
+            {[
+              { id: "first-class-offer", title: "First Class for $25", text: "Get a taste for the studio experience.", cta: "Book Your Class" },
+              {
+                id: "intro-week-offer",
+                title: "1 Week Unlimited for $105",
+                text: "Try different class types and instructors to find your flow.",
+                cta: "Get Started",
+              },
+            ].map((o) => (
+              <article key={o.id} aria-labelledby={o.id} className="flex flex-col items-center bg-theme-cream px-6 py-10 text-theme-dark sm:px-8">
+                <h3 id={o.id} className="font-serif text-[2rem] font-semibold leading-[1.05] tracking-[-0.01em] sm:text-[2.25rem]">
+                  {o.title}
+                </h3>
+                <p className={`${body} mt-4`}>{o.text}</p>
+                <div className="mt-auto pt-8">
+                  <CtaLink href="/pricing" variant="fill-dark">
+                    {o.cta}
+                  </CtaLink>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* A5. The Practice: on the tan field, the instructor cueing and correcting. */}
-      <section aria-labelledby="practice-heading" className="bg-theme-tan text-theme-ink">
-        <BleedSplit side="right" media={MEDIA.cueingWithMic} imgClassName="object-[45%_50%]">
-          <h2 id="practice-heading" className={`${h2} text-theme-dark`}>
-            The Practice
+      {/* Module 6. Community: full-width text. */}
+      <section aria-labelledby="community-heading" className="bg-theme-dark text-theme-cream">
+        <div className={`${wrap} py-24 sm:py-32`}>
+          <h2 id="community-heading" className={h2}>
+            Warm &amp; Welcoming
+          </h2>
+          <p className="mt-8 max-w-[52rem] font-serif text-[1.375rem] font-light leading-[1.45] sm:text-[1.75rem]">
+            A judgment-free environment where anyone can feel comfortable progressing while connecting with others.
+          </p>
+          <p className={`${body} mt-10`}>In the studio, you&rsquo;ll find:</p>
+          <PipeList items={COMMUNITY} className="mt-4 max-w-[60rem] font-accent text-lg text-theme-sand sm:text-xl" />
+        </div>
+      </section>
+
+      {/* Module 7. Testimonials: the existing reviews section, its fonts and
+          colors kept, with the four Google reviews first and a studio photo in
+          place of the old stock image. */}
+      <Testimonials items={HOME_PAGE_TESTIMONIALS} photo={MEDIA.cueingWithMic} />
+
+      {/* Module 8. Philosophy: image left, text right. */}
+      <section aria-labelledby="philosophy-heading" className="bg-theme-white text-theme-dark">
+        <BleedSplit side="left" media={MEDIA.standingSplit} imgClassName="object-[50%_40%]">
+          <h2 id="philosophy-heading" className={h2}>
+            Our Philosophy
           </h2>
           <p className={`${body} mt-6`}>
-            We teach Pilates as a practice you come back to, with precise, progressive work. Your instructor learns your
-            body, your history, and your goals, then cues and corrects you through every session. Come consistently and
-            everyday movement starts to feel different.
+            True Pilates, and its countless benefits, should be available to everyone. Carrying forward the precision and
+            purpose behind classical principles, we build strength, mobility, alignment, flexibility, and balance that go
+            beyond your average workout.
           </p>
+          <div className="mt-9">
+            <CtaLink href="/our-philosophy" variant="fill-dark">
+              Learn More
+            </CtaLink>
+          </div>
         </BleedSplit>
       </section>
 
-      {/* The Reviews, as they stand: the reviews photo and the slideshow. */}
-      <Testimonials photo={STOCK.yogaStandingPose} />
+      {/* Module 9. Environment: the widest view of the room, a text carousel beside it. */}
+      <section aria-labelledby="space-heading" className="bg-theme-tan text-theme-dark">
+        <BleedSplit side="left" media={MEDIA.studioBrightRows} imgClassName="object-[50%_62%]">
+          <h2 id="space-heading" className={h2}>
+            Our Space
+          </h2>
+          <div className="mt-8">
+            <TextCarousel items={SPACE} label="note about our space" />
+          </div>
+        </BleedSplit>
+      </section>
 
-      {/* Let's Be Friends: a darkened photo band, the handle, a row of photos edge to edge. */}
+      {/* Module 10. Intro offer anchor: full-width banner. */}
+      <section aria-labelledby="start-strong-heading" className="bg-theme-cream text-theme-dark">
+        <div className={`${wrap} py-24 text-center sm:py-32`}>
+          <h2 id="start-strong-heading" className={h2}>
+            Start Strong
+          </h2>
+          <p className="mx-auto mt-8 max-w-[44rem] font-serif text-[1.375rem] font-light leading-[1.45] sm:text-[1.75rem]">
+            Try a single class for only $25, or dive deeper with 1 week of unlimited classes for $105.
+          </p>
+          <div className="mt-10">
+            <CtaLink href="/intro-offer" variant="fill-dark">
+              Get Started
+            </CtaLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Module 11. Instagram callout: the existing Let's Be Friends module, unchanged. */}
       <section aria-labelledby="friends-heading" className="relative isolate overflow-hidden bg-theme-dark pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
         {MEDIA.studioLogoWall && (
           <>

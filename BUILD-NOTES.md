@@ -37,6 +37,14 @@ grep -rn "TODO(owner)" app components lib content
 
 ---
 
+## Website Copy, December 2026 (implemented 2026-12-18)
+
+The owner's "Bodies and Pilates_Website Copy_12/2026" is the source of truth for Home, Classes & Experiences (`/classes`), Our Philosophy (`/our-philosophy`, new), Meet the Team (`/meet-the-team`, new), and targeted edits to Contact, Schedule, Pricing (text only, prices frozen), and FAQs. Nav: Schedule, Pricing, Classes & Experiences, Our Philosophy, Meet the Team, Contact, FAQs (slugs unchanged; desktop nav splits around the logo).
+- Six class cards (incl. Mat Work / Off the Reformer): `EXPERIENCE_CLASSES` in `lib/classes.ts`. Mat Work is not in Mindbody yet: no slug, no detail page, links go to `/classes#mat-work`.
+- [ ] Mat Work photo: no mat-class photo exists; its cards use `supine-bridge-with-band.jpg` until one is supplied.
+- FAQs carry a `category` (five groups, owner's order). The old "I just signed up" entry was folded into "What happens in my first class?".
+- Home testimonials: four Google reviews prepended (`HOME_PAGE_TESTIMONIALS`); /intro-offer keeps `HOME_TESTIMONIALS`.
+
 ## Owner TODO list
 
 ### Booking map (live)
@@ -72,7 +80,7 @@ Per-price links are classic MindBody URLs (`https://clients.mindbodyonline.com/c
 - [ ] Optional: maximum class size, the strongest proof point (`app/page.tsx`).
 
 ### Team (`lib/team.ts`)
-Owner's official Meet the Team set (Canva design, December 14, 2026): seven instructors. Naira Sarkian (Founder and Owner), Marlyn Ortiz, Hannah Pink, Enrika Navikaite, Altara Michelle, Mckinsey Shea, Bella Massey. Substitute instructors are not on the roster and are not shown anywhere. Cards show the Canva portrait, name, role (Naira only), the four bio facts, and a "Book with [First Name]" link to /schedule.
+Owner's official Meet the Team set (Canva design, December 14, 2026): seven instructors. Naira Sarkian (Founder and Owner), Marlyn Ortiz, Hannah Pink, Enrika Navikaite, Altara Michelle, McKinsey Shea, Bella Massey. Substitute instructors are not on the roster and are not shown anywhere. Cards show the Canva portrait, name, role (Naira only), the four bio facts, and a "Book with [First Name]" link to /schedule.
 - [x] Bios: four facts per instructor (hometown, certification, favorite exercise, fun fact), verbatim from the cleaned Canva text (meet-the-team-bios-cleaned-2026-12-14.md). Favorite exercise and fun fact render in quotation marks as the instructor's own words. Nothing else is added. `SHOW_BIOS = true`.
 - [ ] Who teaches which class is unknown, so `teaches` is empty for all seven and the "Teaches" line does not render. Fill it in once confirmed.
 - [ ] Naira's founder story, in her own words. The founder block on /about shows her two photos, name, and title until it arrives.
